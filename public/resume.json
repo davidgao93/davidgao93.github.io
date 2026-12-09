@@ -1,0 +1,126 @@
+{
+  "basics": {
+    "name": "Yuan (David) Gao",
+    "headline": "Technical Curriculum Developer & Education Engineer | AWS, Kubernetes, Python, AI",
+    "location": "Fairfax, VA",
+    "email": "davidgao93@gmail.com",
+    "phone": "(240) 630-0486",
+    "links": [
+      {
+        "label": "david-gao.com",
+        "url": "https://david-gao.com"
+      },
+      {
+        "label": "github.com/davidgao93",
+        "url": "https://github.com/davidgao93"
+      },
+      {
+        "label": "linkedin.com/in/david-gao1993",
+        "url": "https://www.linkedin.com/in/david-gao1993/"
+      }
+    ],
+    "summary": "Curriculum developer who also writes the software behind the training. At Strategy (formerly MicroStrategy) I design hands-on courses and certifications on AWS, Kubernetes and the Strategy platform, and build the Python tooling that provisions labs, grades exams and generates AI feedback. US and Canadian citizen; open to remote or on-site in Northern Virginia."
+  },
+  "skills": [
+    {
+      "group": "Cloud & DevOps",
+      "items": "AWS (EKS, VPC, IAM Identity Center, Organizations, RDS PostgreSQL, EFS, S3, Lambda, API Gateway, Budgets, Cost Explorer), Kubernetes, Helm, Docker, GCP BigQuery, Azure, aws-nuke"
+    },
+    {
+      "group": "Software",
+      "items": "Python (Flask, SQLAlchemy, APScheduler, boto3, Streamlit, mstrio-py), REST APIs, SQL, JavaScript, HTML/CSS, PowerShell, Bash, Java"
+    },
+    {
+      "group": "AI",
+      "items": "OpenAI GPT-4o, LLM feedback pipelines, prompt engineering, AI-assisted development (Claude Code)"
+    },
+    {
+      "group": "Learning, Media & Languages",
+      "items": "Articulate Storyline and Rise (custom code blocks), Adobe Learning Manager, certification and rubric design, Premiere, Vegas, OBS; spoken English, French and Mandarin"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Strategy (formerly MicroStrategy)",
+      "location": "Tysons, VA",
+      "roles": [
+        {
+          "title": "Senior Curriculum Developer",
+          "start": "Feb 2023",
+          "end": "Present",
+          "bullets": [
+            "Built EDU Cloud Manager, the education team's internal Python platform for provisioning lab environments and grading thousands of certification exams a year across 7 certification programs. Automated grading matches manual review 99% of the time and has saved 1,000+ instructor hours.",
+            "Automated AWS account setup, access control, budget monitoring and teardown for the partner certification program, replacing a manual, script-by-script process.",
+            "Designed and built a 10-module hands-on course that teaches partners to deploy and operate Strategy on AWS and Kubernetes (EKS), with a certification exam that tests real troubleshooting in live environments.",
+            "Leading design of a new semantic-layer certification for Strategy Mosaic, covering the rubric, multi-industry practice datasets and fully automated grading.",
+            "Built an AI feedback pipeline (GPT-4o) that gives each candidate personalized study guidance, doubling pass rates on retakes.",
+            "Created 20+ internal AI training modules (LLMs, prompt engineering, Mosaic) and 30+ training and keynote videos."
+          ]
+        },
+        {
+          "title": "Curriculum Developer",
+          "start": "Dec 2020",
+          "end": "Feb 2023",
+          "bullets": [
+            "Wrote developer courses for the Strategy REST API, Embed SDK (JavaScript) and Python SDK (mstrio-py)."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Freelance",
+      "location": "Remote",
+      "roles": [
+        {
+          "title": "Software Developer",
+          "start": "Jul 2016",
+          "end": "Dec 2020",
+          "bullets": [
+            "Built Python and AutoHotkey automation for clients, including SQL database cleanup, data sorting and reporting."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "NCR Canada",
+      "location": "Waterloo, ON",
+      "roles": [
+        {
+          "title": "Software Tester",
+          "start": "Jun 2014",
+          "end": "Sep 2014",
+          "bullets": [
+            "Led a test comparison of an in-house Java tool against a third-party product in HP Quality Center. The results justified keeping the in-house tool and saved CAD $20,000 in licensing."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Rogers Communications",
+      "location": "Brampton, ON",
+      "roles": [
+        {
+          "title": "Support Analyst",
+          "start": "Jun 2013",
+          "end": "Dec 2013",
+          "bullets": [
+            "Automated REST provisioning calls with SoapUI and moved manual Bash scripts to scheduled cron jobs. Promoted from help desk to the provisioning team."
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "University of Waterloo",
+      "degree": "Bachelor of Arts, Economics (GPA 3.8/4.0)",
+      "location": "Waterloo, ON",
+      "date": "2016"
+    }
+  ],
+  "certifications": [
+    "AWS Certified Cloud Practitioner",
+    "Strategy Certified Enterprise Analyst",
+    "Strategy Certified Developer"
+  ]
+}

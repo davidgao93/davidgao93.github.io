@@ -1,0 +1,14 @@
+# David Gao (Yuan Gao)
+
+> Senior Curriculum Developer at Strategy (formerly MicroStrategy) in Tysons, VA. Builds hands-on technical training on AWS, Kubernetes and data platforms, plus the Python tooling that provisions labs, grades certifications automatically and generates AI feedback. Based in Fairfax, VA; open to remote roles or on-site in Northern Virginia. US and Canadian citizen.
+
+## Resume
+
+- [Resume (Markdown)](https://www.david-gao.com/DG_Resume_2026.md): full resume, easiest to read as text
+- [Resume (JSON)](https://www.david-gao.com/resume.json): the same content as structured data
+- [Resume (PDF)](https://www.david-gao.com/DG_Resume_2026.pdf)
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/david-gao1993/)
+- [GitHub](https://github.com/davidgao93)

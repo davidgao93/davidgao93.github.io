@@ -1,29 +1,39 @@
-import dynamic from 'next/dynamic';
 import {FC, memo} from 'react';
 
 import Page from '../components/Layout/Page';
-import About from '../components/Sections/About';
-import Contact from '../components/Sections/Contact';
-import Footer from '../components/Sections/Footer';
-import Hero from '../components/Sections/Hero';
-import Portfolio from '../components/Sections/Portfolio';
-import Resume from '../components/Sections/Resume';
-import {homePageMeta} from '../data/data';
-
-// eslint-disable-next-line react-memo/require-memo
-const Header = dynamic(() => import('../components/Sections/Header'), {ssr: false});
+import About from '../components/site/About';
+import CommandPalette from '../components/site/CommandPalette';
+import Contact from '../components/site/Contact';
+import Experience from '../components/site/Experience';
+import Footer from '../components/site/Footer';
+import Hero from '../components/site/Hero';
+import Impact from '../components/site/Impact';
+import Nav from '../components/site/Nav';
+import Skills from '../components/site/Skills';
+import Work from '../components/site/Work';
+import {useSiteEffects} from '../hooks/useSiteEffects';
 
 const Home: FC = memo(() => {
-  const {title, description} = homePageMeta;
+  useSiteEffects();
   return (
-    <Page description={description} title={title}>
-      <Header />
-      <Hero />
-      <About />
-      <Resume />
-      <Portfolio />
-      <Contact />
+    <Page>
+      <a
+        className="sr-only z-50 rounded-lg bg-teal px-4 py-2 font-bold text-night focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        href="#work">
+        Skip to content
+      </a>
+      <Nav />
+      <main>
+        <Hero />
+        <Work />
+        <Impact />
+        <Experience />
+        <Skills />
+        <About />
+        <Contact />
+      </main>
       <Footer />
+      <CommandPalette />
     </Page>
   );
 });
