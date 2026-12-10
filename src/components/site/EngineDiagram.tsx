@@ -4,17 +4,15 @@ import {FC, memo, useCallback, useEffect, useState} from 'react';
 import {engineLog, engineStages} from '../../data/site';
 import {usePrefersReducedMotion} from '../../hooks/useSiteEffects';
 
-const SIZE = 440;
+const SIZE = 420;
 const C = SIZE / 2;
-const R = 150;
-// Stage i sits at angle -90 + 90*i degrees (top, right, bottom, left), clockwise.
+const R = 140;
 const stageAngle = (i: number) => i * 90;
 const pos = (i: number) => {
   const a = ((stageAngle(i) - 90) * Math.PI) / 180;
   return {x: C + R * Math.cos(a), y: C + R * Math.sin(a)};
 };
 
-// Precompute cumulative clockwise rotation for one full cycle of engineLog (pure & Strict Mode safe).
 const CYCLE_ROTATIONS: number[] = [];
 let cycleTotal = 0;
 {
@@ -56,12 +54,12 @@ const stageSpecs = [
   },
 ] as const;
 
-const STEP_MS = 1900;
+const STEP_MS = 2200;
 const VISIBLE_LINES = 4;
 
 /**
- * The hero's signature visual: the loop David's tooling runs for every certification candidate.
- * Auto-cycles clockwise, or click any stage to pause and inspect its stack and behavior.
+ * Architectural schematic of the automated certification lifecycle.
+ * Cycles smoothly or lets visitors click any stage to pause and inspect its stack.
  */
 const EngineDiagram: FC = memo(() => {
   const reduced = usePrefersReducedMotion();
@@ -95,164 +93,135 @@ const EngineDiagram: FC = memo(() => {
   const activeSpec = stageSpecs[stage];
 
   return (
-    <figure aria-label="How the certification pipeline works: provision, teach, grade, coach" className="relative">
-      <svg className="mx-auto w-full max-w-[440px]" role="img" viewBox={`0 0 ${SIZE} ${SIZE}`}>
+    <figure
+      aria-label="How the certification pipeline works: provision, teach, grade, coach"
+      className="rounded-xl border border-line bg-white p-5 shadow-sm">
+      <div className="mb-2 flex items-center justify-between border-b border-line pb-2.5 font-mono text-[11px] text-ink-muted">
+        <span className="uppercase tracking-wider">Certification Pipeline</span>
+        {pinnedStage !== null ? (
+          <button className="font-semibold text-accent hover:text-navy" onClick={resume} type="button">
+            Resume auto-cycle ▶
+          </button>
+        ) : (
+          <span>Click any stage to inspect</span>
+        )}
+      </div>
+
+      <svg className="mx-auto w-full max-w-[380px]" role="img" viewBox={`0 0 ${SIZE} ${SIZE}`}>
         <title>Provision, teach, grade, coach: the loop behind every certification</title>
-        <defs>
-          <radialGradient id="core" r="50%">
-            <stop offset="0%" stopColor="#3cddc7" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#3cddc7" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="ring" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stopColor="#3cddc7" />
-            <stop offset="100%" stopColor="#abc8f5" />
-          </linearGradient>
-        </defs>
 
-        <circle cx={C} cy={C} fill="url(#core)" r={R + 60} />
-        <circle cx={C} cy={C} fill="none" r={R + 34} stroke="#1c3350" strokeDasharray="2 6" />
-        <circle cx={C} cy={C} fill="none" r={R} stroke="#1c3350" strokeWidth="2" />
-        <circle
-          className={reduced || pinnedStage !== null ? '' : 'motion-safe:animate-[spin_24s_linear_infinite]'}
-          cx={C}
-          cy={C}
-          fill="none"
-          r={R}
-          stroke="url(#ring)"
-          strokeDasharray="40 900"
-          strokeLinecap="round"
-          strokeOpacity="0.5"
-          strokeWidth="2"
-          style={{transformOrigin: 'center'}}
-        />
+        <circle cx={C} cy={C} fill="none" r={R + 28} stroke="#e2e8f0" strokeDasharray="3 5" />
+        <circle cx={C} cy={C} fill="none" r={R} stroke="#cbd5e1" strokeWidth="1.5" />
 
-        {/* Travelling packet */}
+        {/* Travelling marker */}
         <g
           style={{
             transform: `rotate(${rotation}deg)`,
             transformOrigin: `${C}px ${C}px`,
-            transition: 'transform 1.1s cubic-bezier(0.65, 0, 0.35, 1)',
+            transition: 'transform 0.9s cubic-bezier(0.65, 0, 0.35, 1)',
           }}>
-          <circle cx={C} cy={C - R} fill="#62fae3" r="6" />
-          <circle cx={C} cy={C - R} fill="#62fae3" opacity="0.25" r="14" />
+          <circle cx={C} cy={C - R} fill="#0f766e" r="5" />
         </g>
 
         {engineStages.map((s, i) => {
           const {x, y} = pos(i);
           const isActive = i === stage;
           const lx = x;
-          const ly = i === 0 ? y - 38 : y + 40;
+          const ly = i === 0 ? y - 34 : y + 36;
           return (
             <g className="cursor-pointer" key={s.id} onClick={() => selectStage(i)}>
-              {isActive && !reduced && (
-                <circle
-                  className="animate-pulse-ring"
-                  cx={x}
-                  cy={y}
-                  fill="none"
-                  r="18"
-                  stroke="#3cddc7"
-                  style={{transformBox: 'fill-box', transformOrigin: 'center'}}
-                />
-              )}
-              <circle cx={x} cy={y} fill="transparent" r="30" />
+              <circle cx={x} cy={y} fill="transparent" r="28" />
               <circle
                 cx={x}
                 cy={y}
-                fill={isActive ? '#3cddc7' : '#0a1726'}
-                r="18"
-                stroke={isActive ? '#62fae3' : '#2a4a70'}
-                strokeWidth="2"
-                style={{transition: 'fill 0.4s, stroke 0.4s'}}
+                fill={isActive ? '#1a3a5f' : '#ffffff'}
+                r="17"
+                stroke={isActive ? '#1a3a5f' : '#94a3b8'}
+                strokeWidth="1.5"
+                style={{transition: 'fill 0.25s, stroke 0.25s'}}
               />
               <text
                 className="font-mono"
-                fill={isActive ? '#050d18' : '#8ea3bd'}
-                fontSize="11"
-                fontWeight="700"
+                fill={isActive ? '#ffffff' : '#475569'}
+                fontSize="10.5"
+                fontWeight="600"
                 textAnchor="middle"
                 x={x}
-                y={y + 4}>
+                y={y + 3.5}>
                 {`0${i + 1}`}
               </text>
               <text
                 className="font-headline"
-                fill={isActive ? '#ffffff' : '#c7d6e8'}
-                fontSize="16"
-                fontWeight="800"
+                fill={isActive ? '#0f172a' : '#334155'}
+                fontSize="15"
+                fontWeight="700"
                 textAnchor="middle"
                 x={lx}
                 y={ly}>
                 {s.label}
               </text>
-              <text fill="#8ea3bd" fontSize="11" textAnchor="middle" x={lx} y={ly + 16}>
+              <text fill="#64748b" fontSize="11" textAnchor="middle" x={lx} y={ly + 15}>
                 {s.detail}
               </text>
             </g>
           );
         })}
 
-        <text className="font-mono" fill="#3cddc7" fontSize="10" letterSpacing="3" textAnchor="middle" x={C} y={C - 10}>
-          EDUCATION ENGINE
+        <text className="font-mono" fill="#0f766e" fontSize="10" letterSpacing="2" textAnchor="middle" x={C} y={C - 8}>
+          ACTIVE STAGE
         </text>
         <text
           className="font-headline"
-          fill="#ffffff"
-          fontSize="22"
+          fill="#0f172a"
+          fontSize="20"
           fontWeight="800"
           textAnchor="middle"
           x={C}
-          y={C + 18}>
+          y={C + 16}>
           {engineStages[stage].label}
         </text>
       </svg>
 
-      <figcaption className="mx-auto mt-2 max-w-[440px] rounded-xl border border-night-line bg-night-2/85 p-4 font-mono text-[11px] leading-6 shadow-2xl shadow-black/40 backdrop-blur">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-night-line/70 pb-2.5">
-          <div className="flex flex-wrap gap-1" role="tablist">
-            {engineStages.map((s, i) => (
-              <button
-                aria-selected={stage === i}
-                className={classNames(
-                  'rounded-md px-2 py-0.5 text-[10px] transition',
-                  stage === i
-                    ? 'bg-teal/20 font-bold text-teal ring-1 ring-teal/40'
-                    : 'text-fog hover:bg-night-3 hover:text-white',
-                )}
-                key={s.id}
-                onClick={() => selectStage(i)}
-                role="tab"
-                type="button">
-                0{i + 1} {s.label}
-              </button>
-            ))}
-          </div>
-          {pinnedStage !== null ? (
-            <button className="text-[10px] text-teal transition hover:text-teal-soft" onClick={resume} type="button">
-              Resume ▶
+      <figcaption className="mt-2 space-y-3 border-t border-line pt-3">
+        <div className="flex flex-wrap gap-1.5" role="tablist">
+          {engineStages.map((s, i) => (
+            <button
+              aria-selected={stage === i}
+              className={classNames(
+                'rounded-md px-2.5 py-1 font-mono text-[11px] transition',
+                stage === i
+                  ? 'bg-navy font-semibold text-white'
+                  : 'bg-paper-2 text-ink-muted hover:bg-line hover:text-ink',
+              )}
+              key={s.id}
+              onClick={() => selectStage(i)}
+              role="tab"
+              type="button">
+              0{i + 1} {s.label}
             </button>
-          ) : (
-            <span className="text-[10px] text-fog/80">Click stage to inspect</span>
-          )}
+          ))}
         </div>
 
-        <div className="mb-2.5 rounded-lg bg-night/70 px-3 py-2 font-sans text-xs leading-relaxed text-[#c7d6e8]">
-          <div className="font-mono text-[10px] text-teal">{activeSpec.stack}</div>
+        <div className="rounded-lg bg-paper px-3 py-2 text-xs leading-relaxed text-ink-2">
+          <div className="font-mono text-[10px] font-medium text-accent">{activeSpec.stack}</div>
           <div className="mt-0.5">{activeSpec.summary}</div>
         </div>
 
-        <ol aria-live="off" className="min-h-[72px]">
+        {/* Dark slate strip reserved strictly for actual log lines */}
+        <ol
+          aria-live="off"
+          className="min-h-[82px] rounded-lg bg-[#0f172a] px-3.5 py-2.5 font-mono text-[11px] leading-5">
           {lines.map(line => (
             <li
               className={classNames(
                 'truncate',
-                line.text.startsWith('PASS') && 'text-teal',
-                line.text.startsWith('FAIL') && 'text-[#ff8a7a]',
-                !/^(PASS|FAIL)/.test(line.text) && 'text-[#c7d6e8]',
-                pinnedStage === null && line.n === step && 'animate-fade-up',
+                line.text.startsWith('PASS') && 'text-[#34d399]',
+                line.text.startsWith('FAIL') && 'text-[#f87171]',
+                !/^(PASS|FAIL)/.test(line.text) && 'text-[#cbd5e1]',
               )}
               key={`${pinnedStage ?? 'auto'}-${line.n}`}>
-              <span className="whitespace-pre text-fog">{engineStages[line.stage].id.padEnd(10, ' ')}</span> {line.text}
+              <span className="whitespace-pre text-[#64748b]">{engineStages[line.stage].id.padEnd(10, ' ')}</span>{' '}
+              {line.text}
             </li>
           ))}
         </ol>

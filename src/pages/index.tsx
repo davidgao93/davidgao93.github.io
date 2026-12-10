@@ -11,31 +11,27 @@ import Impact from '../components/site/Impact';
 import Nav from '../components/site/Nav';
 import Skills from '../components/site/Skills';
 import Work from '../components/site/Work';
-import {useSiteEffects} from '../hooks/useSiteEffects';
 
-const Home: FC = memo(() => {
-  useSiteEffects();
-  return (
-    <Page>
-      <a
-        className="sr-only z-50 rounded-lg bg-teal px-4 py-2 font-bold text-night focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-        href="#work">
-        Skip to content
-      </a>
-      <Nav />
-      <main>
-        <Hero />
-        <Work />
-        <Impact />
-        <Experience />
-        <Skills />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
-      <CommandPalette />
-    </Page>
-  );
-});
+const Home: FC = memo(() => (
+  <Page>
+    <a
+      className="sr-only z-50 rounded-lg bg-navy px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      href="#work">
+      Skip to content
+    </a>
+    <Nav />
+    <main>
+      <Hero />
+      <Work />
+      <Impact />
+      <Experience />
+      <Skills />
+      <About />
+      <Contact />
+    </main>
+    <Footer />
+    <CommandPalette />
+  </Page>
+));
 
 export default Home;

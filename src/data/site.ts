@@ -103,23 +103,19 @@ export const engineLog = [
 ];
 
 export interface Stat {
-  value: number;
-  prefix?: string;
-  suffix: string;
+  display: string;
   label: string;
   detail: string;
 }
 
 export const stats: Stat[] = [
-  {value: 1000, suffix: '+', label: 'instructor hours saved', detail: 'by grading certifications automatically'},
-  {value: 99, suffix: '%', label: 'agreement with manual grading', detail: 'across 7 certification programs'},
-  {value: 2, suffix: '×', label: 'retake pass rate', detail: 'after AI-written feedback reports'},
-  {value: 50, prefix: '~', suffix: '', label: 'hands-on labs', detail: 'in the AWS and Kubernetes course'},
-  {value: 20, suffix: '+', label: 'AI training modules', detail: 'on LLMs, prompting and Mosaic'},
-  {value: 30, suffix: '+', label: 'training videos', detail: 'internal, customer and keynote'},
+  {display: '1,000+', label: 'Instructor hours saved', detail: 'by grading certifications automatically'},
+  {display: '99%', label: 'Manual grading agreement', detail: 'across 7 certification programs'},
+  {display: '2×', label: 'Retake pass rate', detail: 'after AI-written study reports'},
+  {display: '~50', label: 'Hands-on labs', detail: 'in the AWS and Kubernetes course'},
+  {display: '20+', label: 'AI training modules', detail: 'on LLMs, prompting, and Mosaic'},
+  {display: '30+', label: 'Training videos', detail: 'internal, customer, and keynote'},
 ];
-
-export type Visual = 'platform' | 'cloud' | 'schema' | 'feedback';
 
 export interface FeedbackReportSample {
   subject: string;
@@ -144,9 +140,10 @@ export interface FeedbackReportSample {
 export interface Project {
   id: string;
   kicker: string;
+  metric: string;
+  metricLabel: string;
   title: string;
   summary: string;
-  visual: Visual;
   problem: string;
   built: string[];
   outcome: string;
@@ -263,10 +260,11 @@ export const projects: Project[] = [
   {
     id: 'edu-cloud-manager',
     kicker: 'Internal platform',
+    metric: '1,000+ hrs',
+    metricLabel: 'instructor time saved · 99% accuracy',
     title: 'EDU Cloud Manager',
     summary:
-      'The education team’s control panel for certification: it starts lab environments, grades the exams and tracks every result.',
-    visual: 'platform',
+      'The education team’s control panel for certification: it starts lab environments, grades exams over REST, and tracks every result.',
     problem:
       'Certification exams were graded by hand, one environment at a time, and every lab environment had to be started, stopped and cleaned up manually.',
     built: [
@@ -287,10 +285,11 @@ export const projects: Project[] = [
   {
     id: 'cmc-course',
     kicker: 'Course + certification',
+    metric: '~50 labs',
+    metricLabel: '10 modules · live troubleshooting exam',
     title: 'Deploying Strategy on AWS & Kubernetes',
     summary:
       'A hands-on course that takes partners from an empty AWS account to a running Strategy deployment on EKS, followed by a live-environment exam.',
-    visual: 'cloud',
     problem:
       'Partners deploying Strategy’s customer-managed cloud needed real AWS and Kubernetes skills, which slides and videos alone couldn’t give them.',
     built: [
@@ -307,10 +306,11 @@ export const projects: Project[] = [
   {
     id: 'semantic-layer-cert',
     kicker: 'Certification design',
+    metric: '5 tracks · 1 key',
+    metricLabel: 'BigQuery + 100-pt REST rubric',
     title: 'Semantic Layer Professional',
     summary:
       'A new certification for Strategy Mosaic’s semantic layer, designed from day one to be graded automatically.',
-    visual: 'schema',
     status: 'In progress',
     problem:
       'A modeling certification has to test judgment, but it also has to be fair across industries and gradable without a human checking every model.',
@@ -331,9 +331,10 @@ export const projects: Project[] = [
   {
     id: 'ai-feedback',
     kicker: 'Applied AI',
+    metric: '2× pass rate',
+    metricLabel: 'on candidate retakes',
     title: 'AI Feedback Reports',
-    summary: 'Turns every candidate’s grading log into a personal study plan.',
-    visual: 'feedback',
+    summary: 'Turns every candidate’s structured grading log into a personal study plan.',
     badge: 'Real output inside',
     problem:
       'A score tells a candidate that they failed, not why. Writing individual feedback for hundreds of candidates wasn’t realistic for instructors.',

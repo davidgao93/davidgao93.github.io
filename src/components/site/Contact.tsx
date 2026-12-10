@@ -19,43 +19,30 @@ const Contact: FC = memo(() => {
   }, [email]);
 
   return (
-    <section className="relative overflow-hidden" id="contact">
-      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-teal/10 blur-[140px]"
-      />
+    <section className="bg-paper-2" id="contact">
+      <div className="mx-auto max-w-4xl px-6 py-20 text-center md:py-24">
+        <p className="eyebrow">Contact</p>
+        <h2 className="mt-2 font-headline text-3xl font-extrabold tracking-tight text-ink md:text-5xl">Get in touch</h2>
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-2">
+          {hero.status}. Education engineering, developer enablement, solutions engineering, and internal tooling roles
+          are all a great fit.
+        </p>
 
-      <div className="relative mx-auto max-w-4xl px-6 py-28 text-center md:py-36">
-        <div data-reveal>
-          <p className="eyebrow">Contact</p>
-          <h2 className="mt-4 font-headline text-5xl font-extrabold tracking-tight text-white md:text-7xl">
-            Let’s build something <span className="text-gradient">people learn from.</span>
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-fog">
-            {hero.status}. Education engineering, developer enablement, solutions engineering, and internal tooling
-            roles are all a great fit.
-          </p>
-        </div>
-
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row" data-reveal>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            className="rounded-xl bg-teal px-7 py-4 font-headline font-bold text-night shadow-[0_0_40px_-8px_rgba(60,221,199,0.6)] transition hover:bg-teal-soft"
+            className="rounded-lg bg-navy px-6 py-3.5 font-headline text-sm font-bold text-white transition hover:bg-navy-dark"
             href={`mailto:${email}`}>
             {email}
           </a>
           <button
-            className="rounded-xl border border-night-line px-5 py-4 font-mono text-sm text-white transition hover:border-teal/60"
+            className="rounded-lg border border-line-strong bg-white px-5 py-3.5 font-mono text-xs font-medium text-ink transition hover:border-navy hover:text-navy"
             onClick={copyEmail}
             type="button">
             <span aria-live="polite">{copied ? 'Copied ✓' : 'Copy email'}</span>
           </button>
-        </div>
-
-        <div className="mt-6 flex justify-center gap-3" data-reveal>
           <a
             aria-label="LinkedIn"
-            className="grid h-12 w-12 place-items-center rounded-xl border border-night-line text-fog transition hover:border-teal/60 hover:text-white"
+            className="grid h-11 w-11 place-items-center rounded-lg border border-line-strong bg-white text-ink-muted transition hover:border-navy hover:text-navy"
             href={socials.linkedin}
             rel="noopener noreferrer"
             target="_blank">
@@ -63,7 +50,7 @@ const Contact: FC = memo(() => {
           </a>
           <a
             aria-label="GitHub"
-            className="grid h-12 w-12 place-items-center rounded-xl border border-night-line text-fog transition hover:border-teal/60 hover:text-white"
+            className="grid h-11 w-11 place-items-center rounded-lg border border-line-strong bg-white text-ink-muted transition hover:border-navy hover:text-navy"
             href={socials.github}
             rel="noopener noreferrer"
             target="_blank">
@@ -71,24 +58,24 @@ const Contact: FC = memo(() => {
           </a>
         </div>
 
-        <div className="mx-auto mt-16 max-w-3xl" data-reveal>
-          <h3 className="font-headline text-sm font-bold uppercase tracking-widest text-fog">Resume, in any format</h3>
-          <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="mx-auto mt-14 max-w-3xl border-t border-line pt-10">
+          <h3 className="font-headline text-xs font-bold uppercase tracking-wider text-ink-muted">Resume formats</h3>
+          <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
             {resumeFiles.map(file => (
               <li key={file.href}>
                 <a
-                  className="group block rounded-xl border border-night-line bg-night-2/60 p-4 text-left transition hover:border-teal/60"
+                  className="group block rounded-lg border border-line bg-white p-3.5 text-left transition hover:border-navy"
                   download={file.download ? true : undefined}
                   href={file.href}
                   rel={file.download ? undefined : 'noopener noreferrer'}
                   target={file.download ? undefined : '_blank'}>
-                  <span className="flex items-center justify-between font-headline font-bold text-white">
+                  <span className="flex items-center justify-between font-headline text-sm font-bold text-ink group-hover:text-navy">
                     {file.label}
-                    <span aria-hidden className="text-fog transition group-hover:translate-y-0.5 group-hover:text-teal">
+                    <span aria-hidden className="text-ink-muted transition group-hover:text-navy">
                       {file.download ? '↓' : '↗'}
                     </span>
                   </span>
-                  <span className="mt-1 block text-xs text-fog">{file.note}</span>
+                  <span className="mt-0.5 block text-xs text-ink-muted">{file.note}</span>
                 </a>
               </li>
             ))}

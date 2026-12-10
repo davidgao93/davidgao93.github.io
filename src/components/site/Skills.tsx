@@ -1,7 +1,6 @@
 import {FC, memo} from 'react';
 
 import {resume} from '../../data/site';
-import {onSpotlightMove} from '../../hooks/useSiteEffects';
 
 export interface ParsedSkill {
   label: string;
@@ -11,7 +10,7 @@ export interface ParsedSkill {
 /**
  * Parse compact resume skill strings into crisp, scannable chips.
  * Expands dense parenthetical lists like "AWS (EKS, VPC, ...)" or "Python (Flask, ...)"
- * into a highlighted parent chip followed by individual keyword chips so recruiters can scan fast.
+ * into a highlighted parent chip followed by individual keyword chips.
  */
 export const parseSkills = (items: string): ParsedSkill[] => {
   const raw: string[] = [];
@@ -29,7 +28,6 @@ export const parseSkills = (items: string): ParsedSkill[] => {
   }
   raw.push(current.trim());
 
-  // Keep "spoken English, French and Mandarin" together as one chip.
   const spoken = raw.findIndex(s => s.startsWith('spoken'));
   if (spoken >= 0) {
     const merged = raw.slice(spoken).join(', ');
@@ -54,29 +52,24 @@ export const parseSkills = (items: string): ParsedSkill[] => {
 };
 
 const Skills: FC = memo(() => (
-  <section className="relative" id="skills">
-    <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-      <div className="max-w-2xl" data-reveal>
+  <section className="border-b border-line bg-paper" id="skills">
+    <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+      <div className="max-w-2xl">
         <p className="eyebrow">Skills</p>
-        <h2 className="section-title mt-3">The toolkit.</h2>
+        <h2 className="section-title mt-2">Skills &amp; Credentials</h2>
       </div>
 
-      <div className="mt-12 grid gap-5 md:grid-cols-2">
-        {resume.skills.map((group, i) => (
-          <div
-            className="spotlight rounded-2xl bg-night-2/60 p-6"
-            data-reveal
-            key={group.group}
-            onPointerMove={onSpotlightMove}
-            style={{['--delay' as string]: `${(i % 2) * 80}ms`}}>
-            <h3 className="font-headline text-lg font-extrabold text-white">{group.group}</h3>
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        {resume.skills.map(group => (
+          <div className="rounded-xl border border-line bg-white p-6" key={group.group}>
+            <h3 className="font-headline text-base font-extrabold text-ink">{group.group}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {parseSkills(group.items).map(skill => (
                 <li
                   className={
                     skill.accent
-                      ? 'rounded-lg border border-teal/40 bg-teal/10 px-3 py-1.5 font-headline text-sm font-bold text-teal'
-                      : 'rounded-lg border border-night-line bg-night px-3 py-1.5 text-sm text-[#c7d6e8] transition hover:border-teal/50 hover:text-white'
+                      ? 'rounded-md border border-navy/25 bg-navy-soft px-2.5 py-1 font-headline text-xs font-bold text-navy'
+                      : 'rounded-md border border-line bg-paper px-2.5 py-1 text-xs text-ink-2'
                   }
                   key={skill.label}>
                   {skill.label}
@@ -88,12 +81,12 @@ const Skills: FC = memo(() => (
       </div>
 
       <div className="mt-5 grid gap-5 md:grid-cols-2">
-        <div className="rounded-2xl border border-night-line p-6" data-reveal>
-          <h3 className="font-headline text-lg font-extrabold text-white">Certifications</h3>
-          <ul className="mt-4 space-y-2">
+        <div className="rounded-xl border border-line bg-white p-6">
+          <h3 className="font-headline text-base font-extrabold text-ink">Certifications</h3>
+          <ul className="mt-4 space-y-2 text-sm text-ink-2">
             {resume.certifications.map(c => (
-              <li className="flex items-center gap-3 text-[#c7d6e8]" key={c}>
-                <span aria-hidden className="text-teal">
+              <li className="flex items-center gap-2.5" key={c}>
+                <span aria-hidden className="font-bold text-accent">
                   ✓
                 </span>
                 {c}
@@ -101,13 +94,13 @@ const Skills: FC = memo(() => (
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl border border-night-line p-6" data-reveal>
-          <h3 className="font-headline text-lg font-extrabold text-white">Education</h3>
+        <div className="rounded-xl border border-line bg-white p-6">
+          <h3 className="font-headline text-base font-extrabold text-ink">Education</h3>
           {resume.education.map(e => (
             <div className="mt-4" key={e.school}>
-              <p className="font-bold text-white">{e.school}</p>
-              <p className="text-[#c7d6e8]">{e.degree}</p>
-              <p className="mt-1 font-mono text-xs text-fog">
+              <p className="font-bold text-ink">{e.school}</p>
+              <p className="text-sm text-ink-2">{e.degree}</p>
+              <p className="mt-1 font-mono text-xs text-ink-muted">
                 {e.location} · {e.date}
               </p>
             </div>

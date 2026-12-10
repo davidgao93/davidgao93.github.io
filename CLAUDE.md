@@ -21,7 +21,7 @@ python resume/build.py  # Regenerate PDF, DOCX, MD, and JSON resume outputs into
 - **Website-only content:** `src/data/site.ts` holds hero copy, target roles, case studies (including the real GPT-4o feedback sample), impact stats, featured YouTube videos/public work, and testimonials.
 - **Components:**
   - `src/components/Layout/Page.tsx` — Head metadata, Open Graph/Twitter card tags, canonical URL, and `schema.org` Person JSON-LD.
-  - `src/components/site/` — Section components (`Nav`, `Hero`, `EngineDiagram`, `Work`, `ProjectVisual`, `Impact`, `Experience`, `Skills`, `About`, `Contact`, `Footer`, `CommandPalette`).
+  - `src/components/site/` — Section components (`Nav`, `Hero`, `EngineDiagram`, `Work`, `CaseStudyArchitecture`, `Impact`, `Experience`, `Skills`, `About`, `Contact`, `Footer`, `CommandPalette`).
   - `src/components/Icon/` — SVG social icons (`GithubIcon`, `LinkedInIcon`, `Icon`).
   - `src/hooks/useSiteEffects.ts` — Scroll reveals, pointer glow/spotlight, reduced motion, and command palette trigger.
   - `src/pages/index.tsx` — Composes all sections on a single page.

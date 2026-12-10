@@ -40,7 +40,7 @@ const Page: FC<PropsWithChildren> = memo(({children}) => (
       <title>{title}</title>
       <meta content={description} name="description" />
       <meta content="width=device-width, initial-scale=1" name="viewport" />
-      <meta content="#050d18" name="theme-color" />
+      <meta content="#f8f9fa" name="theme-color" />
       <link href={SITE_URL} key="canonical" rel="canonical" />
 
       <link href="/favicon.ico" rel="icon" sizes="any" />

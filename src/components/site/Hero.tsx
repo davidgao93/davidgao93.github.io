@@ -4,72 +4,54 @@ import {hero, targetRoles} from '../../data/site';
 import EngineDiagram from './EngineDiagram';
 
 const Hero: FC = memo(() => (
-  <section className="relative overflow-hidden pt-28 md:pt-32" id="top">
-    <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
-    <div aria-hidden className="bg-glow pointer-events-none fixed inset-0 z-0" />
-    <div
-      aria-hidden
-      className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-teal/10 blur-[120px]"
-    />
-    <div
-      aria-hidden
-      className="pointer-events-none absolute -left-40 top-80 h-[420px] w-[420px] rounded-full bg-mist/10 blur-[120px]"
-    />
-
-    <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 md:pb-28 lg:grid-cols-[1.1fr_1fr]">
+  <section className="border-b border-line bg-paper pt-28 md:pt-32" id="top">
+    <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 md:pb-24 lg:grid-cols-[1.15fr_1fr]">
       <div className="min-w-0">
-        <p className="eyebrow animate-fade-up">{hero.eyebrow}</p>
-        <h1 className="mt-6 animate-fade-up font-headline text-5xl font-extrabold leading-[1.02] tracking-tight text-white [animation-delay:120ms] sm:text-6xl lg:text-7xl">
-          {hero.titleLead} <span className="text-gradient">{hero.titleAccent}</span>
+        <p className="eyebrow">{hero.eyebrow}</p>
+        <h1 className="mt-5 font-headline text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
+          {hero.titleLead} <span className="text-navy">{hero.titleAccent}</span>
         </h1>
-        <p className="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-[#b9c8da] [animation-delay:240ms]">
-          {hero.intro}
-        </p>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-2">{hero.intro}</p>
 
-        <div className="mt-6 flex animate-fade-up flex-wrap items-center gap-2 [animation-delay:300ms]">
-          <span className="mr-1 font-mono text-[11px] uppercase tracking-widest text-fog">Target roles</span>
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted">Target roles</span>
           {targetRoles.map(role => (
             <span
-              className="rounded-full border border-night-line bg-night-2/80 px-3 py-1 font-mono text-[11px] text-[#c7d6e8]"
+              className="rounded-md border border-line bg-white px-2.5 py-1 font-mono text-xs text-ink-2"
               key={role}>
               {role}
             </span>
           ))}
         </div>
 
-        <div className="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:380ms]">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
-            className="group inline-flex items-center gap-2 rounded-xl bg-teal px-6 py-3.5 font-headline text-sm font-bold text-night shadow-[0_0_40px_-8px_rgba(60,221,199,0.6)] transition hover:bg-teal-soft"
+            className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3 font-headline text-sm font-bold text-white transition hover:bg-navy-dark"
             href="#work">
-            See the work
-            <span aria-hidden className="transition group-hover:translate-x-1">
-              →
-            </span>
+            Selected work
+            <span aria-hidden>→</span>
           </a>
           <a
-            className="inline-flex items-center gap-2 rounded-xl border border-night-line px-6 py-3.5 font-headline text-sm font-bold text-white transition hover:border-teal/60 hover:bg-white/5"
+            className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-white px-5 py-3 font-headline text-sm font-bold text-ink transition hover:border-navy hover:text-navy"
             href="/David_Gao_Resume.pdf"
             rel="noopener noreferrer"
             target="_blank">
             View resume (PDF)
           </a>
           <a
-            className="inline-flex items-center gap-2 rounded-xl border border-transparent px-4 py-3.5 font-headline text-sm font-bold text-fog transition hover:text-white"
+            className="inline-flex items-center px-3 py-3 font-headline text-sm font-semibold text-ink-muted transition hover:text-ink"
             href="#contact">
-            Get in touch
+            Contact
           </a>
         </div>
 
-        <p className="mt-8 flex animate-fade-up items-center gap-3 text-sm text-fog [animation-delay:480ms]">
-          <span className="relative flex h-2.5 w-2.5 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal" />
-          </span>
+        <p className="mt-7 flex items-center gap-2.5 text-sm text-ink-muted">
+          <span aria-hidden className="inline-block h-2 w-2 shrink-0 rounded-full bg-accent" />
           {hero.status}
         </p>
       </div>
 
-      <div className="min-w-0 animate-fade-up [animation-delay:300ms]">
+      <div className="min-w-0">
         <EngineDiagram />
       </div>
     </div>

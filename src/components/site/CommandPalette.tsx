@@ -44,7 +44,7 @@ const CommandPalette: FC = memo(() => {
       })),
       ...moreWork.map(item => ({
         id: `work-${item.title}`,
-        group: 'Videos & public work',
+        group: 'Videos & open-source',
         label: item.title,
         hint: item.kind,
         keywords: item.detail,
@@ -111,7 +111,6 @@ const CommandPalette: FC = memo(() => {
     [],
   );
 
-  // When query is empty, show core navigation & actions (not every individual skill chip).
   const defaultCommands = useMemo(
     () => commands.filter(c => c.group !== 'Skills' && c.group !== 'Experience' && c.group !== 'Certifications'),
     [commands],
@@ -157,11 +156,9 @@ const CommandPalette: FC = memo(() => {
   const runCommand = useCallback((command?: Command) => {
     if (!command) return;
     setOpen(false);
-    // Run external tabs/clipboard synchronously so browser popup blockers allow them.
     if (command.external) {
       command.run();
     } else {
-      // Let the dialog close before navigating so focus and scroll restore cleanly.
       window.setTimeout(command.run, 50);
     }
   }, []);
@@ -188,51 +185,51 @@ const CommandPalette: FC = memo(() => {
 
   return (
     <Dialog className="relative z-50" initialFocus={inputRef} onClose={close} open={open}>
-      <div aria-hidden className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
+      <div aria-hidden className="fixed inset-0 bg-ink/40 backdrop-blur-xs" />
       <div className="fixed inset-0 flex items-start justify-center p-4 pt-[12vh]">
-        <Dialog.Panel className="w-full max-w-xl overflow-hidden rounded-2xl border border-night-line bg-night-2 shadow-2xl shadow-black/60">
-          <Dialog.Title className="sr-only">Command menu</Dialog.Title>
-          <div className="flex items-center gap-3 border-b border-night-line px-4">
-            <span aria-hidden className="text-fog">
+        <Dialog.Panel className="w-full max-w-xl overflow-hidden rounded-xl border border-line bg-white shadow-xl">
+          <Dialog.Title className="sr-only">Search resume</Dialog.Title>
+          <div className="flex items-center gap-3 border-b border-line px-4">
+            <span aria-hidden className="text-ink-muted">
               ⌕
             </span>
             <input
               aria-activedescendant={results[selected] ? `cmd-${results[selected].id}` : undefined}
               aria-controls="command-list"
               aria-expanded
-              className="h-14 w-full border-0 bg-transparent text-white placeholder:text-fog focus:outline-none focus:ring-0"
+              className="h-13 w-full border-0 bg-transparent py-3.5 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-0"
               onChange={onQueryChange}
               onKeyDown={onInputKey}
-              placeholder="Search skills (AWS, Flask, GPT-4o…), case studies, videos, resume…"
+              placeholder="Search skills (AWS, Flask, GPT-4o…), case studies, repos, resume…"
               ref={inputRef}
               role="combobox"
               value={query}
             />
-            <kbd className="rounded bg-night-3 px-1.5 py-0.5 font-mono text-[10px] text-fog">Esc</kbd>
+            <kbd className="rounded bg-paper-2 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">Esc</kbd>
           </div>
           <ul className="max-h-[50vh] overflow-y-auto p-2" id="command-list" ref={listRef} role="listbox">
-            {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-fog">No matches</li>}
+            {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-ink-muted">No matches</li>}
             {results.map((command, i) => {
               const header = command.group !== lastGroup ? command.group : null;
               lastGroup = command.group;
               return (
                 <li aria-selected={i === selected} id={`cmd-${command.id}`} key={command.id} role="option">
                   {header && (
-                    <div className="px-3 pb-1 pt-3 font-mono text-[10px] uppercase tracking-widest text-fog">
+                    <div className="px-3 pb-1 pt-3 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                       {header}
                     </div>
                   )}
                   <button
                     className={classNames(
-                      'flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm',
-                      i === selected ? 'bg-teal/15 text-white' : 'text-[#c7d6e8]',
+                      'flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm',
+                      i === selected ? 'bg-navy-soft font-medium text-navy' : 'text-ink-2',
                     )}
                     onClick={() => runCommand(command)}
                     onMouseMove={() => setSelected(i)}
                     tabIndex={-1}
                     type="button">
                     <span>{command.label}</span>
-                    {command.hint && <span className="ml-4 truncate text-xs text-fog">{command.hint}</span>}
+                    {command.hint && <span className="ml-4 truncate text-xs text-ink-muted">{command.hint}</span>}
                   </button>
                 </li>
               );
