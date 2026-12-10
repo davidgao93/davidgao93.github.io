@@ -153,6 +153,7 @@ export interface Project {
   stack: string[];
   status?: string;
   badge?: string;
+  repo?: {label: string; href: string};
   sampleReport?: FeedbackReportSample;
 }
 
@@ -278,6 +279,10 @@ export const projects: Project[] = [
     outcome:
       'Thousands of exams graded a year across 7 certification programs, matching manual grading 99% of the time and saving 1,000+ instructor hours.',
     stack: ['Python', 'Flask', 'SQLAlchemy', 'APScheduler', 'PostgreSQL', 'boto3', 'AWS Lambda', 'REST APIs'],
+    repo: {
+      label: 'rubric-grader-coach (clean-room reference implementation)',
+      href: 'https://github.com/davidgao93/rubric-grader-coach',
+    },
   },
   {
     id: 'cmc-course',
@@ -318,6 +323,10 @@ export const projects: Project[] = [
     ],
     outcome: 'Rubric, 5-industry BigQuery generator, and automated REST grader built on EDU Cloud Manager.',
     stack: ['Strategy Mosaic', 'BigQuery', 'Python', 'Streamlit', 'REST APIs', 'Data modeling'],
+    repo: {
+      label: 'isomorphic-star-gen (clean-room reference implementation)',
+      href: 'https://github.com/davidgao93/isomorphic-star-gen',
+    },
   },
   {
     id: 'ai-feedback',
@@ -335,6 +344,10 @@ export const projects: Project[] = [
     ],
     outcome: 'Pass rates on retakes doubled.',
     stack: ['OpenAI GPT-4o', 'Prompt engineering', 'Python'],
+    repo: {
+      label: 'rubric-grader-coach (clean-room reference implementation)',
+      href: 'https://github.com/davidgao93/rubric-grader-coach',
+    },
     sampleReport: aiFeedbackSample,
   },
 ];
@@ -344,6 +357,7 @@ export interface PublicWorkItem {
   detail: string;
   href: string;
   kind: 'Video' | 'Course' | 'GitHub';
+  youtubeId?: string;
 }
 
 export const moreWork: PublicWorkItem[] = [
@@ -352,12 +366,27 @@ export const moreWork: PublicWorkItem[] = [
     detail: 'Product walkthrough of Mosaic Studio’s semantic layer, natural-language metrics, and BI integrations.',
     href: 'https://www.youtube.com/watch?v=HZwCoGOvpsU',
     kind: 'Video',
+    youtubeId: 'HZwCoGOvpsU',
   },
   {
     title: 'Mosaic Studio: Complicated Relationship Handling',
     detail: 'Technical tutorial walking through complex multi-table relationship modeling in Strategy Mosaic.',
     href: 'https://www.youtube.com/watch?v=cBGFs7Eo-pg',
     kind: 'Video',
+    youtubeId: 'cBGFs7Eo-pg',
+  },
+  {
+    title: 'rubric-grader-coach',
+    detail:
+      'Clean-room Python reference architecture for an async lab-grading state machine and LLM coaching pipeline.',
+    href: 'https://github.com/davidgao93/rubric-grader-coach',
+    kind: 'GitHub',
+  },
+  {
+    title: 'isomorphic-star-gen',
+    detail: 'Deterministic multi-industry star-schema generator (seed=42) where one answer key validates five tracks.',
+    href: 'https://github.com/davidgao93/isomorphic-star-gen',
+    kind: 'GitHub',
   },
   {
     title: 'Strategy AI for Business Users',

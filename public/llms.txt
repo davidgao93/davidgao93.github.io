@@ -14,6 +14,11 @@
 - [Demo of Strategy Mosaic](https://www.youtube.com/watch?v=HZwCoGOvpsU)
 - [Mosaic Studio: Complicated Relationship Handling](https://www.youtube.com/watch?v=cBGFs7Eo-pg)
 
+## Open-Source Reference Repos
+
+- [rubric-grader-coach](https://github.com/davidgao93/rubric-grader-coach): clean-room Python async lab-grading state machine and LLM coaching report pipeline
+- [isomorphic-star-gen](https://github.com/davidgao93/isomorphic-star-gen): deterministic seeded multi-industry star-schema generator (5 skins, 1 canonical answer key)
+
 ## Profiles
 
 - [LinkedIn](https://www.linkedin.com/in/david-gao1993/)

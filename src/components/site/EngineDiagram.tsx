@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import {FC, memo, useEffect, useState} from 'react';
+import {FC, memo, useCallback, useEffect, useState} from 'react';
 
 import {engineLog, engineStages} from '../../data/site';
 import {usePrefersReducedMotion} from '../../hooks/useSiteEffects';
@@ -37,31 +37,62 @@ const getRotation = (step: number) => {
   return cycles * cycleTotal + CYCLE_ROTATIONS[step % engineLog.length];
 };
 
+const stageSpecs = [
+  {
+    stack: 'AWS Organizations · IAM Identity Center · Lambda · Budgets',
+    summary: 'Self-service lab & AWS account provisioning with cost alerts and scheduled teardown.',
+  },
+  {
+    stack: 'Articulate Rise · Custom HTML/JS Blocks · ~50 EKS/AWS Labs',
+    summary: 'Hands-on walkthroughs pairing step-by-step builds with "why it works" architecture panels.',
+  },
+  {
+    stack: 'Flask · APScheduler · SQLAlchemy · Pluggable REST Graders',
+    summary: 'Async state machine boots each env, inspects work via REST APIs, and writes PASS/FAIL logs.',
+  },
+  {
+    stack: 'OpenAI GPT-4o · Structured Rubric Logs · Automated Study Guides',
+    summary: 'Converts raw PASS/FAIL point logs into prioritized remediation plans that doubled retake passes.',
+  },
+] as const;
+
 const STEP_MS = 1900;
 const VISIBLE_LINES = 4;
 
 /**
  * The hero's signature visual: the loop David's tooling runs for every certification candidate.
- * A packet travels clockwise between stages while a log underneath prints what each stage did.
+ * Auto-cycles clockwise, or click any stage to pause and inspect its stack and behavior.
  */
 const EngineDiagram: FC = memo(() => {
   const reduced = usePrefersReducedMotion();
   const [step, setStep] = useState(0);
+  const [pinnedStage, setPinnedStage] = useState<number | null>(null);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || pinnedStage !== null) return;
     const timer = window.setInterval(() => setStep(s => s + 1), STEP_MS);
     return () => window.clearInterval(timer);
-  }, [reduced]);
+  }, [reduced, pinnedStage]);
 
-  const entry = engineLog[step % engineLog.length];
-  const stage = entry.stage;
-  const rotation = getRotation(step);
+  const selectStage = useCallback((idx: number) => {
+    setPinnedStage(prev => (prev === idx ? null : idx));
+  }, []);
 
-  const lines = Array.from({length: Math.min(step + 1, VISIBLE_LINES)}, (_, k) => {
-    const n = step - (Math.min(step + 1, VISIBLE_LINES) - 1) + k;
-    return {n, ...engineLog[n % engineLog.length]};
-  });
+  const resume = useCallback(() => setPinnedStage(null), []);
+
+  const autoEntry = engineLog[step % engineLog.length];
+  const stage = pinnedStage ?? autoEntry.stage;
+  const rotation = pinnedStage !== null ? stageAngle(pinnedStage) : getRotation(step);
+
+  const lines =
+    pinnedStage !== null
+      ? engineLog.map((item, idx) => ({n: idx, ...item})).filter(item => item.stage === pinnedStage)
+      : Array.from({length: Math.min(step + 1, VISIBLE_LINES)}, (_, k) => {
+          const n = step - (Math.min(step + 1, VISIBLE_LINES) - 1) + k;
+          return {n, ...engineLog[n % engineLog.length]};
+        });
+
+  const activeSpec = stageSpecs[stage];
 
   return (
     <figure aria-label="How the certification pipeline works: provision, teach, grade, coach" className="relative">
@@ -82,7 +113,7 @@ const EngineDiagram: FC = memo(() => {
         <circle cx={C} cy={C} fill="none" r={R + 34} stroke="#1c3350" strokeDasharray="2 6" />
         <circle cx={C} cy={C} fill="none" r={R} stroke="#1c3350" strokeWidth="2" />
         <circle
-          className={reduced ? '' : 'motion-safe:animate-[spin_24s_linear_infinite]'}
+          className={reduced || pinnedStage !== null ? '' : 'motion-safe:animate-[spin_24s_linear_infinite]'}
           cx={C}
           cy={C}
           fill="none"
@@ -109,12 +140,10 @@ const EngineDiagram: FC = memo(() => {
         {engineStages.map((s, i) => {
           const {x, y} = pos(i);
           const isActive = i === stage;
-          // Top label sits above its node; the other three sit below theirs, so nothing leaves the viewBox.
-          const labelSide = 'middle';
           const lx = x;
           const ly = i === 0 ? y - 38 : y + 40;
           return (
-            <g key={s.id}>
+            <g className="cursor-pointer" key={s.id} onClick={() => selectStage(i)}>
               {isActive && !reduced && (
                 <circle
                   className="animate-pulse-ring"
@@ -126,6 +155,7 @@ const EngineDiagram: FC = memo(() => {
                   style={{transformBox: 'fill-box', transformOrigin: 'center'}}
                 />
               )}
+              <circle cx={x} cy={y} fill="transparent" r="30" />
               <circle
                 cx={x}
                 cy={y}
@@ -150,12 +180,12 @@ const EngineDiagram: FC = memo(() => {
                 fill={isActive ? '#ffffff' : '#c7d6e8'}
                 fontSize="16"
                 fontWeight="800"
-                textAnchor={labelSide}
+                textAnchor="middle"
                 x={lx}
                 y={ly}>
                 {s.label}
               </text>
-              <text fill="#8ea3bd" fontSize="11" textAnchor={labelSide} x={lx} y={ly + 16}>
+              <text fill="#8ea3bd" fontSize="11" textAnchor="middle" x={lx} y={ly + 16}>
                 {s.detail}
               </text>
             </g>
@@ -177,14 +207,41 @@ const EngineDiagram: FC = memo(() => {
         </text>
       </svg>
 
-      <figcaption className="mx-auto mt-2 max-w-[440px] rounded-xl border border-night-line bg-night-2/80 p-4 font-mono text-[11px] leading-6 shadow-2xl shadow-black/40 backdrop-blur">
-        <div className="mb-2 flex items-center gap-1.5 text-fog">
-          <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-          <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-          <span className="h-2 w-2 rounded-full bg-[#28c840]" />
-          <span className="ml-2">grader.log (illustrative)</span>
+      <figcaption className="mx-auto mt-2 max-w-[440px] rounded-xl border border-night-line bg-night-2/85 p-4 font-mono text-[11px] leading-6 shadow-2xl shadow-black/40 backdrop-blur">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-night-line/70 pb-2.5">
+          <div className="flex flex-wrap gap-1" role="tablist">
+            {engineStages.map((s, i) => (
+              <button
+                aria-selected={stage === i}
+                className={classNames(
+                  'rounded-md px-2 py-0.5 text-[10px] transition',
+                  stage === i
+                    ? 'bg-teal/20 font-bold text-teal ring-1 ring-teal/40'
+                    : 'text-fog hover:bg-night-3 hover:text-white',
+                )}
+                key={s.id}
+                onClick={() => selectStage(i)}
+                role="tab"
+                type="button">
+                0{i + 1} {s.label}
+              </button>
+            ))}
+          </div>
+          {pinnedStage !== null ? (
+            <button className="text-[10px] text-teal transition hover:text-teal-soft" onClick={resume} type="button">
+              Resume ▶
+            </button>
+          ) : (
+            <span className="text-[10px] text-fog/80">Click stage to inspect</span>
+          )}
         </div>
-        <ol aria-live="off" className="min-h-[96px]">
+
+        <div className="mb-2.5 rounded-lg bg-night/70 px-3 py-2 font-sans text-xs leading-relaxed text-[#c7d6e8]">
+          <div className="font-mono text-[10px] text-teal">{activeSpec.stack}</div>
+          <div className="mt-0.5">{activeSpec.summary}</div>
+        </div>
+
+        <ol aria-live="off" className="min-h-[72px]">
           {lines.map(line => (
             <li
               className={classNames(
@@ -192,9 +249,9 @@ const EngineDiagram: FC = memo(() => {
                 line.text.startsWith('PASS') && 'text-teal',
                 line.text.startsWith('FAIL') && 'text-[#ff8a7a]',
                 !/^(PASS|FAIL)/.test(line.text) && 'text-[#c7d6e8]',
-                line.n === step && 'animate-fade-up',
+                pinnedStage === null && line.n === step && 'animate-fade-up',
               )}
-              key={line.n}>
+              key={`${pinnedStage ?? 'auto'}-${line.n}`}>
               <span className="whitespace-pre text-fog">{engineStages[line.stage].id.padEnd(10, ' ')}</span> {line.text}
             </li>
           ))}

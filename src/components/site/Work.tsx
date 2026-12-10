@@ -2,8 +2,9 @@ import {Dialog, Transition} from '@headlessui/react';
 import classNames from 'classnames';
 import {FC, Fragment, memo, useCallback, useEffect, useState} from 'react';
 
-import {FeedbackReportSample, moreWork, Project, projects, SITE_URL} from '../../data/site';
+import {FeedbackReportSample, moreWork, Project, projects, PublicWorkItem, SITE_URL} from '../../data/site';
 import {onSpotlightMove} from '../../hooks/useSiteEffects';
+import CaseStudyArchitecture from './CaseStudyArchitecture';
 import ProjectVisual from './ProjectVisual';
 
 const ProjectCard: FC<{project: Project; index: number; onOpen: (id: string) => void}> = memo(
@@ -256,12 +257,34 @@ const CaseStudy: FC<{project: Project | null; onClose: () => void}> = memo(({pro
                       ))}
                     </ul>
 
+                    <CaseStudyArchitecture projectId={shown.id} />
+
                     {shown.sampleReport && <FeedbackSampleViewer sample={shown.sampleReport} />}
 
                     <div className="mt-8 rounded-xl border border-teal/30 bg-teal/5 p-5">
                       <h4 className="font-headline text-sm font-bold uppercase tracking-widest text-teal">Outcome</h4>
                       <p className="mt-2 text-white">{shown.outcome}</p>
                     </div>
+
+                    {shown.repo && (
+                      <a
+                        className="group mt-5 flex items-center justify-between gap-4 rounded-xl border border-night-line bg-night/80 px-4 py-3.5 transition hover:border-teal/60 hover:bg-night"
+                        href={shown.repo.href}
+                        rel="noopener noreferrer"
+                        target="_blank">
+                        <div>
+                          <div className="font-mono text-[10px] uppercase tracking-widest text-teal">
+                            Open-source companion repo
+                          </div>
+                          <div className="mt-0.5 font-headline text-sm font-bold text-white group-hover:text-teal-soft">
+                            {shown.repo.label}
+                          </div>
+                        </div>
+                        <span aria-hidden className="font-mono text-sm text-fog transition group-hover:text-teal">
+                          GitHub ↗
+                        </span>
+                      </a>
+                    )}
 
                     <ul aria-label="Tools and technologies" className="mt-6 flex flex-wrap gap-2">
                       {shown.stack.map(tool => (
@@ -288,6 +311,77 @@ const kindBadge: Record<'Video' | 'Course' | 'GitHub', string> = {
   Course: 'border-mist/40 bg-mist/10 text-mist',
   GitHub: 'border-night-line bg-night-3 text-[#c7d6e8]',
 };
+
+const VideoCard: FC<{item: PublicWorkItem}> = memo(({item}) => {
+  const [playing, setPlaying] = useState(false);
+  const start = useCallback(() => setPlaying(true), []);
+  const id = item.youtubeId;
+
+  return (
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-night-line bg-night-2/50">
+      <div className="relative aspect-video w-full bg-night">
+        {playing && id ? (
+          <iframe
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="h-full w-full"
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+            title={item.title}
+          />
+        ) : (
+          <button
+            aria-label={`Play video: ${item.title}`}
+            className="group relative block h-full w-full overflow-hidden text-left focus:outline-none"
+            onClick={start}
+            type="button">
+            {id && (
+              <img
+                alt={`Thumbnail for ${item.title}`}
+                className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+                src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-night/10 transition group-hover:via-night/20" />
+            <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-teal/60 bg-night/80 text-lg text-teal shadow-[0_0_32px_rgba(60,221,199,0.45)] backdrop-blur transition group-hover:scale-110 group-hover:bg-teal group-hover:text-night">
+              <span aria-hidden className="translate-x-0.5">
+                ▶
+              </span>
+            </span>
+            <span className="absolute bottom-3 left-3 rounded-full border border-teal/40 bg-night/80 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-teal backdrop-blur">
+              Click to play inline
+            </span>
+          </button>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center justify-between gap-3">
+          <span
+            className={classNames(
+              'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider',
+              kindBadge[item.kind],
+            )}>
+            <span aria-hidden>▶</span>
+            {item.kind}
+          </span>
+          <a
+            className="font-mono text-xs text-fog transition hover:text-teal"
+            href={item.href}
+            rel="noopener noreferrer"
+            target="_blank">
+            Watch on YouTube ↗
+          </a>
+        </div>
+        <h4 className="mt-3 font-headline text-base font-bold text-white">{item.title}</h4>
+        <p className="mt-1.5 text-sm leading-relaxed text-fog">{item.detail}</p>
+      </div>
+    </div>
+  );
+});
+
+const videoItems = moreWork.filter(item => item.youtubeId);
+const otherWorkItems = moreWork.filter(item => !item.youtubeId);
 
 const Work: FC = memo(() => {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -339,8 +433,13 @@ const Work: FC = memo(() => {
           <h3 className="font-headline text-sm font-bold uppercase tracking-widest text-fog">
             Videos &amp; public work
           </h3>
+          <div className="mt-4 grid gap-5 md:grid-cols-2">
+            {videoItems.map(item => (
+              <VideoCard item={item} key={item.title} />
+            ))}
+          </div>
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
-            {moreWork.map(item => (
+            {otherWorkItems.map(item => (
               <li key={item.title}>
                 <a
                   className="group flex h-full flex-col rounded-xl border border-night-line bg-night-2/40 p-5 transition hover:border-teal/50 hover:bg-night-2/80"
@@ -353,7 +452,6 @@ const Work: FC = memo(() => {
                         'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider',
                         kindBadge[item.kind],
                       )}>
-                      {item.kind === 'Video' && <span aria-hidden>▶</span>}
                       {item.kind}
                     </span>
                     <span aria-hidden className="text-fog transition group-hover:text-teal">
