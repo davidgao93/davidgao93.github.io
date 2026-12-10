@@ -136,3 +136,16 @@ body {
     transform: none;
   }
 }
+
+@media print {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  header,
+  .bg-grid,
+  .bg-glow {
+    display: none !important;
+  }
+}

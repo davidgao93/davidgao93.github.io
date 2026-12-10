@@ -83,7 +83,9 @@ const Nav: FC = memo(() => {
           </button>
           <a
             className="rounded-lg bg-teal px-4 py-2 font-headline text-sm font-bold text-night transition hover:bg-teal-soft"
-            href="/DG_Resume_2026.pdf">
+            href="/David_Gao_Resume.pdf"
+            rel="noopener noreferrer"
+            target="_blank">
             Resume
           </a>
           <button

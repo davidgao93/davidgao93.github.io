@@ -33,8 +33,8 @@ const Contact: FC = memo(() => {
             Let’s build something <span className="text-gradient">people learn from.</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-fog">
-            {hero.status}. Technical enablement, developer education, solutions engineering and internal tooling roles
-            are all a great fit.
+            {hero.status}. Education engineering, developer enablement, solutions engineering, and internal tooling
+            roles are all a great fit.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ const Contact: FC = memo(() => {
             aria-label="LinkedIn"
             className="grid h-12 w-12 place-items-center rounded-xl border border-night-line text-fog transition hover:border-teal/60 hover:text-white"
             href={socials.linkedin}
-            rel="noreferrer"
+            rel="noopener noreferrer"
             target="_blank">
             <LinkedInIcon className="h-5 w-5" />
           </a>
@@ -65,7 +65,7 @@ const Contact: FC = memo(() => {
             aria-label="GitHub"
             className="grid h-12 w-12 place-items-center rounded-xl border border-night-line text-fog transition hover:border-teal/60 hover:text-white"
             href={socials.github}
-            rel="noreferrer"
+            rel="noopener noreferrer"
             target="_blank">
             <GithubIcon className="h-5 w-5" />
           </a>
@@ -78,11 +78,14 @@ const Contact: FC = memo(() => {
               <li key={file.href}>
                 <a
                   className="group block rounded-xl border border-night-line bg-night-2/60 p-4 text-left transition hover:border-teal/60"
-                  href={file.href}>
+                  download={file.download ? true : undefined}
+                  href={file.href}
+                  rel={file.download ? undefined : 'noopener noreferrer'}
+                  target={file.download ? undefined : '_blank'}>
                   <span className="flex items-center justify-between font-headline font-bold text-white">
                     {file.label}
                     <span aria-hidden className="text-fog transition group-hover:translate-y-0.5 group-hover:text-teal">
-                      ↓
+                      {file.download ? '↓' : '↗'}
                     </span>
                   </span>
                   <span className="mt-1 block text-xs text-fog">{file.note}</span>

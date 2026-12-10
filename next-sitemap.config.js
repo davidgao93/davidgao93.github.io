@@ -1,6 +1,6 @@
 /* eslint-env node */
 module.exports = {
-  siteUrl: 'reactresume.com',
+  siteUrl: 'https://www.david-gao.com',
   exclude: ['/404*', '/500*'],
   transform: async (config, path) => {
     return {

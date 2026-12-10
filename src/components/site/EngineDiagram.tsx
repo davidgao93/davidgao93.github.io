@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import {FC, memo, useEffect, useRef, useState} from 'react';
+import {FC, memo, useEffect, useState} from 'react';
 
 import {engineLog, engineStages} from '../../data/site';
 import {usePrefersReducedMotion} from '../../hooks/useSiteEffects';
@@ -14,6 +14,29 @@ const pos = (i: number) => {
   return {x: C + R * Math.cos(a), y: C + R * Math.sin(a)};
 };
 
+// Precompute cumulative clockwise rotation for one full cycle of engineLog (pure & Strict Mode safe).
+const CYCLE_ROTATIONS: number[] = [];
+let cycleTotal = 0;
+{
+  let acc = 0;
+  let prev = engineLog[0].stage;
+  for (let i = 0; i < engineLog.length; i++) {
+    const next = engineLog[i].stage;
+    if (i > 0 && next !== prev) {
+      acc += (stageAngle(next) - stageAngle(prev) + 360) % 360;
+      prev = next;
+    }
+    CYCLE_ROTATIONS.push(acc);
+  }
+  const wrapDelta = (stageAngle(engineLog[0].stage) - stageAngle(prev) + 360) % 360;
+  cycleTotal = acc + wrapDelta;
+}
+
+const getRotation = (step: number) => {
+  const cycles = Math.floor(step / engineLog.length);
+  return cycles * cycleTotal + CYCLE_ROTATIONS[step % engineLog.length];
+};
+
 const STEP_MS = 1900;
 const VISIBLE_LINES = 4;
 
@@ -24,8 +47,6 @@ const VISIBLE_LINES = 4;
 const EngineDiagram: FC = memo(() => {
   const reduced = usePrefersReducedMotion();
   const [step, setStep] = useState(0);
-  const rotation = useRef(0);
-  const lastStage = useRef(0);
 
   useEffect(() => {
     if (reduced) return;
@@ -35,12 +56,7 @@ const EngineDiagram: FC = memo(() => {
 
   const entry = engineLog[step % engineLog.length];
   const stage = entry.stage;
-  if (stage !== lastStage.current) {
-    // Always move clockwise to the next stage.
-    const delta = (stageAngle(stage) - stageAngle(lastStage.current) + 360) % 360;
-    rotation.current += delta;
-    lastStage.current = stage;
-  }
+  const rotation = getRotation(step);
 
   const lines = Array.from({length: Math.min(step + 1, VISIBLE_LINES)}, (_, k) => {
     const n = step - (Math.min(step + 1, VISIBLE_LINES) - 1) + k;
@@ -82,7 +98,7 @@ const EngineDiagram: FC = memo(() => {
         {/* Travelling packet */}
         <g
           style={{
-            transform: `rotate(${rotation.current}deg)`,
+            transform: `rotate(${rotation}deg)`,
             transformOrigin: `${C}px ${C}px`,
             transition: 'transform 1.1s cubic-bezier(0.65, 0, 0.35, 1)',
           }}>

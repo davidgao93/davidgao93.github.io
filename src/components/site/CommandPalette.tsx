@@ -2,19 +2,26 @@ import {Dialog} from '@headlessui/react';
 import classNames from 'classnames';
 import {FC, memo, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 
-import {projects, resume, resumeFiles, sections, socials} from '../../data/site';
+import {moreWork, projects, resume, resumeFiles, sections, socials} from '../../data/site';
 import {OPEN_PALETTE_EVENT} from '../../hooks/useSiteEffects';
+import {parseSkills} from './Skills';
 
 interface Command {
   id: string;
   group: string;
   label: string;
   hint?: string;
+  keywords?: string;
+  external?: boolean;
   run: () => void;
 }
 
 const go = (href: string) => {
   window.location.href = href;
+};
+
+const openNewTab = (href: string) => {
+  window.open(href, '_blank', 'noopener,noreferrer');
 };
 
 const CommandPalette: FC = memo(() => {
@@ -32,34 +39,89 @@ const CommandPalette: FC = memo(() => {
         group: 'Case studies',
         label: p.title,
         hint: p.kicker,
+        keywords: `${p.summary} ${p.outcome} ${p.stack.join(' ')} ${p.built.join(' ')}`,
         run: () => go(`#case/${p.id}`),
+      })),
+      ...moreWork.map(item => ({
+        id: `work-${item.title}`,
+        group: 'Videos & public work',
+        label: item.title,
+        hint: item.kind,
+        keywords: item.detail,
+        external: true,
+        run: () => openNewTab(item.href),
+      })),
+      ...resume.experience.flatMap(job =>
+        job.roles.map(role => ({
+          id: `exp-${job.company}-${role.title}`,
+          group: 'Experience',
+          label: `${role.title} · ${job.company}`,
+          hint: `${role.start} – ${role.end}`,
+          keywords: `${job.location} ${role.bullets.join(' ')}`,
+          run: () => go('#experience'),
+        })),
+      ),
+      ...resume.skills.flatMap(group =>
+        parseSkills(group.items).map(skill => ({
+          id: `skill-${group.group}-${skill.label}`,
+          group: 'Skills',
+          label: skill.label,
+          hint: group.group,
+          run: () => go('#skills'),
+        })),
+      ),
+      ...resume.certifications.map(cert => ({
+        id: `cert-${cert}`,
+        group: 'Certifications',
+        label: cert,
+        run: () => go('#skills'),
       })),
       ...resumeFiles.map(f => ({
         id: `file-${f.label}`,
         group: 'Resume',
-        label: `Download resume (${f.label})`,
+        label: `Resume (${f.label})`,
         hint: f.note,
-        run: () => go(f.href),
+        external: !f.download,
+        run: () => (f.download ? go(f.href) : openNewTab(f.href)),
       })),
       {
         id: 'copy-email',
         group: 'Contact',
         label: 'Copy email address',
         hint: resume.basics.email,
+        external: true,
         run: () => void navigator.clipboard?.writeText(resume.basics.email),
       },
       {id: 'email', group: 'Contact', label: 'Send an email', run: () => go(`mailto:${resume.basics.email}`)},
-      {id: 'linkedin', group: 'Contact', label: 'Open LinkedIn', run: () => window.open(socials.linkedin, '_blank')},
-      {id: 'github', group: 'Contact', label: 'Open GitHub', run: () => window.open(socials.github, '_blank')},
+      {
+        id: 'linkedin',
+        group: 'Contact',
+        label: 'Open LinkedIn',
+        external: true,
+        run: () => openNewTab(socials.linkedin),
+      },
+      {
+        id: 'github',
+        group: 'Contact',
+        label: 'Open GitHub',
+        external: true,
+        run: () => openNewTab(socials.github),
+      },
     ],
     [],
   );
 
+  // When query is empty, show core navigation & actions (not every individual skill chip).
+  const defaultCommands = useMemo(
+    () => commands.filter(c => c.group !== 'Skills' && c.group !== 'Experience' && c.group !== 'Certifications'),
+    [commands],
+  );
+
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return commands;
-    return commands.filter(c => `${c.group} ${c.label} ${c.hint ?? ''}`.toLowerCase().includes(q));
-  }, [commands, query]);
+    if (!q) return defaultCommands;
+    return commands.filter(c => `${c.group} ${c.label} ${c.hint ?? ''} ${c.keywords ?? ''}`.toLowerCase().includes(q));
+  }, [commands, defaultCommands, query]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -95,15 +157,20 @@ const CommandPalette: FC = memo(() => {
   const runCommand = useCallback((command?: Command) => {
     if (!command) return;
     setOpen(false);
-    // Let the dialog close before navigating so focus and scroll restore cleanly.
-    window.setTimeout(command.run, 50);
+    // Run external tabs/clipboard synchronously so browser popup blockers allow them.
+    if (command.external) {
+      command.run();
+    } else {
+      // Let the dialog close before navigating so focus and scroll restore cleanly.
+      window.setTimeout(command.run, 50);
+    }
   }, []);
 
   const onInputKey = useCallback(
     (event: React.KeyboardEvent<HTMLInputElement>) => {
       if (event.key === 'ArrowDown') {
         event.preventDefault();
-        setSelected(s => Math.min(s + 1, results.length - 1));
+        setSelected(s => Math.min(s + 1, Math.max(0, results.length - 1)));
       } else if (event.key === 'ArrowUp') {
         event.preventDefault();
         setSelected(s => Math.max(s - 1, 0));
@@ -136,7 +203,7 @@ const CommandPalette: FC = memo(() => {
               className="h-14 w-full border-0 bg-transparent text-white placeholder:text-fog focus:outline-none focus:ring-0"
               onChange={onQueryChange}
               onKeyDown={onInputKey}
-              placeholder="Jump to a section, open a case study, download the resume…"
+              placeholder="Search skills (AWS, Flask, GPT-4o…), case studies, videos, resume…"
               ref={inputRef}
               role="combobox"
               value={query}

@@ -3,29 +3,54 @@ import {FC, memo} from 'react';
 import {resume} from '../../data/site';
 import {onSpotlightMove} from '../../hooks/useSiteEffects';
 
-/** Split "AWS (EKS, VPC), Kubernetes; spoken English" on top-level commas/semicolons only. */
-const splitSkills = (items: string): string[] => {
-  const out: string[] = [];
+export interface ParsedSkill {
+  label: string;
+  accent?: boolean;
+}
+
+/**
+ * Parse compact resume skill strings into crisp, scannable chips.
+ * Expands dense parenthetical lists like "AWS (EKS, VPC, ...)" or "Python (Flask, ...)"
+ * into a highlighted parent chip followed by individual keyword chips so recruiters can scan fast.
+ */
+export const parseSkills = (items: string): ParsedSkill[] => {
+  const raw: string[] = [];
   let depth = 0;
   let current = '';
   for (const ch of items) {
     if (ch === '(') depth++;
     if (ch === ')') depth--;
     if ((ch === ',' || ch === ';') && depth === 0) {
-      out.push(current.trim());
+      raw.push(current.trim());
       current = '';
     } else {
       current += ch;
     }
   }
-  out.push(current.trim());
+  raw.push(current.trim());
+
   // Keep "spoken English, French and Mandarin" together as one chip.
-  const spoken = out.findIndex(s => s.startsWith('spoken'));
+  const spoken = raw.findIndex(s => s.startsWith('spoken'));
   if (spoken >= 0) {
-    const merged = out.slice(spoken).join(', ');
-    out.splice(spoken, out.length - spoken, merged.charAt(0).toUpperCase() + merged.slice(1));
+    const merged = raw.slice(spoken).join(', ');
+    raw.splice(spoken, raw.length - spoken, merged.charAt(0).toUpperCase() + merged.slice(1));
   }
-  return out.filter(Boolean);
+
+  const out: ParsedSkill[] = [];
+  for (const token of raw.filter(Boolean)) {
+    const match = token.match(/^([^(]+?)\s*\(([^)]+)\)$/);
+    if (match && match[2].includes(',')) {
+      out.push({label: match[1].trim(), accent: true});
+      match[2]
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .forEach(sub => out.push({label: sub}));
+    } else {
+      out.push({label: token});
+    }
+  }
+  return out;
 };
 
 const Skills: FC = memo(() => (
@@ -46,11 +71,15 @@ const Skills: FC = memo(() => (
             style={{['--delay' as string]: `${(i % 2) * 80}ms`}}>
             <h3 className="font-headline text-lg font-extrabold text-white">{group.group}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {splitSkills(group.items).map(skill => (
+              {parseSkills(group.items).map(skill => (
                 <li
-                  className="rounded-lg border border-night-line bg-night px-3 py-1.5 text-sm text-[#c7d6e8] transition hover:border-teal/50 hover:text-white"
-                  key={skill}>
-                  {skill}
+                  className={
+                    skill.accent
+                      ? 'rounded-lg border border-teal/40 bg-teal/10 px-3 py-1.5 font-headline text-sm font-bold text-teal'
+                      : 'rounded-lg border border-night-line bg-night px-3 py-1.5 text-sm text-[#c7d6e8] transition hover:border-teal/50 hover:text-white'
+                  }
+                  key={skill.label}>
+                  {skill.label}
                 </li>
               ))}
             </ul>

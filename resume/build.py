@@ -246,7 +246,12 @@ if __name__ == "__main__":
         print("wrote", p)
 
     # Publish: the website serves these from public/ and reads resume.json at build time.
+    # Also publish versionless David_Gao_Resume.* files so shared links stay stable across years.
     public = HERE.parent / "public"
-    for p in [OUT / f"{NAME}.{ext}" for ext in ("pdf", "docx", "md")] + [HERE / "resume.json"]:
-        shutil.copy2(p, public / p.name)
-        print("published", public / p.name)
+    for ext in ("pdf", "docx", "md"):
+        src = OUT / f"{NAME}.{ext}"
+        for target_name in (src.name, f"David_Gao_Resume.{ext}"):
+            shutil.copy2(src, public / target_name)
+            print("published", public / target_name)
+    shutil.copy2(HERE / "resume.json", public / "resume.json")
+    print("published", public / "resume.json")

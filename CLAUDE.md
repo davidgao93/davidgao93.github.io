@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Single-page portfolio/resume website built with Next.js 14 (static export), React 18, TypeScript, and Tailwind CSS. Hosted on GitHub Pages.
+Single-page portfolio and front-facing resume website for David Gao (`https://www.david-gao.com`), built with Next.js 14, React 18, TypeScript, and Tailwind CSS.
 
 ## Commands
 
@@ -11,35 +11,25 @@ yarn dev        # Development server
 yarn build      # Production build (tsc + next build)
 yarn lint       # Prettier format + ESLint fix
 yarn clean      # Remove .next and build-tsc dirs
-yarn sitemap    # Generate sitemap
+yarn sitemap    # Generate sitemap.xml and robots.txt via next-sitemap
+python resume/build.py  # Regenerate PDF, DOCX, MD, and JSON resume outputs into public/
 ```
 
 ## Architecture
 
-**Content lives in `src/data/`** — edit `data.tsx` to update site content, `dataDef.ts` for TypeScript interfaces. Components should not contain content directly.
-
-**Component structure:**
-- `src/components/` — all React components, organized by section
-- `src/pages/index.tsx` — single page, composes all sections
-- `src/hooks/` — custom hooks (window, nav observer, outside click, interval)
-- `src/config.ts` — browser/device detection utilities
+- **Single source of truth for resume data:** `resume/resume.json` drives both the downloadable resumes (via `resume/build.py`) and the website's Experience, Skills, Education, Certifications, and Contact details (imported by `src/data/site.ts`).
+- **Website-only content:** `src/data/site.ts` holds hero copy, target roles, case studies (including the real GPT-4o feedback sample), impact stats, featured YouTube videos/public work, and testimonials.
+- **Components:**
+  - `src/components/Layout/Page.tsx` — Head metadata, Open Graph/Twitter card tags, canonical URL, and `schema.org` Person JSON-LD.
+  - `src/components/site/` — Section components (`Nav`, `Hero`, `EngineDiagram`, `Work`, `ProjectVisual`, `Impact`, `Experience`, `Skills`, `About`, `Contact`, `Footer`, `CommandPalette`).
+  - `src/components/Icon/` — SVG social icons (`GithubIcon`, `LinkedInIcon`, `Icon`).
+  - `src/hooks/useSiteEffects.ts` — Scroll reveals, pointer glow/spotlight, reduced motion, and command palette trigger.
+  - `src/pages/index.tsx` — Composes all sections on a single page.
 
 ## Code Conventions
 
-- All components must be wrapped in `React.memo()` — ESLint enforces this
-- Functional components with TypeScript; no prop-types
-- Tailwind for utility classes, SCSS for global/complex styles
-- Import order enforced by `simple-import-sort` ESLint plugin
-- Strict TypeScript: `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`
-- Prettier: 2-space indent, 120 char width, single quotes, no bracket spacing
-- `Header` component uses `dynamic()` with `ssr: false` (client-only)
-
-## Key Files
-
-| File | Purpose |
-|------|---------|
-| `src/data/data.tsx` | All site content (text, links, images) |
-| `src/data/dataDef.ts` | TypeScript interfaces for data shapes |
-| `src/globalStyles.scss` | Global styles |
-| `tailwind.config.js` | Custom colors (`yellow: #efc603`) and animations |
-| `next.config.js` | Static export config, Unsplash image remote pattern |
+- All components must be wrapped in `React.memo()` — ESLint enforces this.
+- Functional components with TypeScript; strict checks (`noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`).
+- Tailwind for utility classes, `src/globalStyles.scss` for global/print/effect styles.
+- Import order enforced by `simple-import-sort`.
+- Prettier: 2-space indent, 120 char width, single quotes, no bracket spacing.

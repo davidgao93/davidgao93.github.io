@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import {FC, memo} from 'react';
 
-import {about, resume, testimonials} from '../../data/site';
+import {about, testimonials} from '../../data/site';
 import profilePic from '../../images/profilepic.jpg';
 
 const facts = [
-  {label: 'Based in', value: 'Fairfax, Virginia'},
-  {label: 'Citizenship', value: 'United States and Canada'},
+  {label: 'Based in', value: 'Fairfax, Virginia (Remote or NoVA)'},
+  {label: 'Work authorization', value: 'US & Canadian citizen'},
+  {label: 'Strength', value: 'Builder-first (labs, grading & cloud tooling)'},
   {label: 'Languages', value: 'English, French, Mandarin'},
-  {label: 'Education', value: `${resume.education[0].school}, Economics`},
 ];
 
 const About: FC = memo(() => (
@@ -54,15 +54,18 @@ const About: FC = memo(() => (
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {testimonials.map((t, i) => (
             <figure
-              className="rounded-2xl border border-night-line bg-night/60 p-6"
+              className="flex flex-col rounded-2xl border border-night-line bg-night/60 p-6"
               data-reveal
               key={t.name}
               style={{['--delay' as string]: `${(i % 2) * 90}ms`}}>
               <span aria-hidden className="font-headline text-5xl leading-none text-teal/60">
                 “
               </span>
-              <blockquote className="-mt-3 leading-relaxed text-[#c7d6e8]">{t.text}</blockquote>
-              <figcaption className="mt-4 font-headline text-sm font-bold text-white">{t.name}</figcaption>
+              <blockquote className="-mt-3 flex-1 leading-relaxed text-[#c7d6e8]">{t.text}</blockquote>
+              <figcaption className="mt-5 border-t border-night-line/60 pt-3">
+                <div className="font-headline text-sm font-bold text-white">{t.name}</div>
+                <div className="mt-0.5 font-mono text-xs text-fog">{t.role}</div>
+              </figcaption>
             </figure>
           ))}
         </div>

@@ -49,10 +49,17 @@ export const sections = [
   {id: 'contact', label: 'Contact'},
 ] as const;
 
-export const resumeFiles = [
-  {label: 'PDF', href: '/DG_Resume_2026.pdf', note: 'For people'},
-  {label: 'Word', href: '/DG_Resume_2026.docx', note: 'For application forms'},
-  {label: 'Markdown', href: '/DG_Resume_2026.md', note: 'For AI agents'},
+export interface ResumeFile {
+  label: string;
+  href: string;
+  note: string;
+  download?: boolean;
+}
+
+export const resumeFiles: ResumeFile[] = [
+  {label: 'PDF', href: '/David_Gao_Resume.pdf', note: 'For people'},
+  {label: 'Word', href: '/David_Gao_Resume.docx', note: 'For application forms', download: true},
+  {label: 'Markdown', href: '/David_Gao_Resume.md', note: 'For AI agents'},
   {label: 'JSON', href: '/resume.json', note: 'Structured data'},
 ];
 
@@ -61,13 +68,20 @@ export const socials = {
   linkedin: 'https://www.linkedin.com/in/david-gao1993/',
 };
 
+export const targetRoles = [
+  'Education Engineering',
+  'Developer Enablement',
+  'Solutions Engineering',
+  'Internal Tooling',
+] as const;
+
 export const hero = {
-  eyebrow: 'Senior Curriculum Developer · Strategy',
+  eyebrow: 'Education Engineer & Senior Curriculum Developer · Strategy',
   titleLead: 'I build the training,',
   titleAccent: 'and the systems that run it.',
   intro:
-    'Hands-on courses and certifications on AWS, Kubernetes and the Strategy platform, plus the Python tooling that provisions the labs, grades the exams and coaches every candidate with AI.',
-  status: 'Open to remote roles or on-site in Northern Virginia',
+    'Hands-on courses and certifications on AWS, Kubernetes, and the Strategy platform—plus the Python tooling that provisions labs, grades exams automatically, and coaches every candidate with AI.',
+  status: 'Open to remote or Northern Virginia roles · US & Canadian citizen',
 };
 
 /** The four stages animated in the hero. */
@@ -107,6 +121,26 @@ export const stats: Stat[] = [
 
 export type Visual = 'platform' | 'cloud' | 'schema' | 'feedback';
 
+export interface FeedbackReportSample {
+  subject: string;
+  score: string;
+  inputLog: string[];
+  intro: string;
+  overall: string;
+  sections: {
+    phase: string;
+    items: {
+      title: string;
+      paragraphs: string[];
+      bullets?: string[];
+      closing?: string;
+    }[];
+  }[];
+  nextStepsIntro: string;
+  nextSteps: string[];
+  nextStepsClosing: string;
+}
+
 export interface Project {
   id: string;
   kicker: string;
@@ -118,7 +152,111 @@ export interface Project {
   outcome: string;
   stack: string[];
   status?: string;
+  badge?: string;
+  sampleReport?: FeedbackReportSample;
 }
+
+export const aiFeedbackSample: FeedbackReportSample = {
+  subject: 'Departmental Analyst Certification — Performance Summary & Study Guide',
+  score: '29 / 100',
+  inputLog: [
+    'EXAM: Departmental Analyst Certification | SCORE: 29/100',
+    'PASS [Dashboard 1] Data imported; bar & bubble charts + region filter configured (+9/12)',
+    'FAIL [Dashboard 1] Bar chart not configured as selector (0/3)',
+    'PASS [Dashboard 2] Required attributes/metrics & 4 chart types configured (+15/15)',
+    'FAIL [Dashboard 3] Object not found in target folder structure (0/20)',
+    'PASS [Report 1] Prompts answered; numeric formatting applied (+3/15)',
+    'FAIL [Report 1] Attribute/metric prompt defaults, totals/averages, and Page-By missing (0/12)',
+    'FAIL [Report 2] Row order, item forms order, and filter panel selections incorrect (+1/18)',
+    'FAIL [Report 3] Row order, item forms order, and brand filter misconfigured (+1/20)',
+  ],
+  intro:
+    'Below is a summary of your performance on the Departmental Analyst certification, along with targeted feedback to help you prepare for a retake or further practice.',
+  overall:
+    'You achieved an overall score of 29 out of 100. You showed good understanding of basic dashboard construction and visualization setup, but there were significant gaps in report configuration and in completing all required deliverables.',
+  sections: [
+    {
+      phase: 'Phase: Dashboards',
+      items: [
+        {
+          title: 'Dashboard 1',
+          paragraphs: [
+            'You successfully imported the correct data and configured both bar and bubble charts with the proper parameters, including an appropriate region filter setup.',
+            'However, the bar chart was not configured as a selector, which is an important interactivity requirement for this dashboard.',
+          ],
+        },
+        {
+          title: 'Dashboard 2',
+          paragraphs: [
+            'You correctly included all required attributes and metrics and built all requested visualizations (gauge, combo chart, histogram, and box plot) with appropriate parameters.',
+            'This dashboard was largely well executed and shows strong familiarity with creating and formatting multiple chart types together.',
+          ],
+        },
+        {
+          title: 'Dashboard 3',
+          paragraphs: [
+            'The Dashboard 3 object could not be found in the folder structure.',
+            'This means the entire third dashboard was missing from your submission, which significantly impacted your overall score. In a retake, please ensure that all required dashboard objects are created, saved in the correct location, and named as specified in the instructions.',
+          ],
+        },
+      ],
+    },
+    {
+      phase: 'Phase: Reports',
+      items: [
+        {
+          title: 'Report 1',
+          paragraphs: [
+            'You answered the prompts and applied correct numeric formatting. However, several key design requirements were not met:',
+          ],
+          bullets: [
+            'Attribute prompt defaults were incorrect.',
+            'Metric prompt defaults were incorrect.',
+            'Totals/averages were not added to the report.',
+            'The Page-By feature was incorrect or missing.',
+          ],
+          closing:
+            'On a retake, pay special attention to the exact default selections required for prompts, and verify that all layout elements (totals and Page-By) match the specification.',
+        },
+        {
+          title: 'Report 2',
+          paragraphs: [
+            'Some metric/threshold-related elements were identified correctly in the report definition. Key issues were:',
+          ],
+          bullets: [
+            'Row order did not match the required specification.',
+            'The order of item forms was incorrect.',
+            'Filter panel selections were incorrect.',
+          ],
+          closing:
+            'For improvement, review how to control row ordering and item form ordering, and practice setting up filters in the filter panel exactly as described in the certification steps.',
+        },
+        {
+          title: 'Report 3',
+          paragraphs: [
+            'You included at least one of the required keywords in the report definition. However, major configuration elements were incorrect:',
+          ],
+          bullets: [
+            'Row order did not follow the required sequence.',
+            'Item forms order was incorrect.',
+            'The brand filter was not configured as specified.',
+          ],
+          closing:
+            'Make sure to carefully follow the instructions governing sorting, which attributes/metrics are displayed and in what form, and how filters (especially brand-related ones) should be defined.',
+        },
+      ],
+    },
+  ],
+  nextStepsIntro:
+    'You have a solid foundation in building dashboards with multiple visualizations and basic formatting. To improve your performance:',
+  nextSteps: [
+    'Rebuild each report step-by-step, closely following the instructions for prompts, ordering, and filters.',
+    'Double-check that all required objects (especially dashboards) are created, named, and saved in the correct folders.',
+    'Use the platform documentation or training materials to reinforce your understanding of selectors, Page-By, and filter panel configuration.',
+  ],
+  nextStepsClosing:
+    'With focused practice on these areas, you should be well positioned to significantly improve your score on a retake.',
+};
 
 export const projects: Project[] = [
   {
@@ -178,7 +316,7 @@ export const projects: Project[] = [
       'Row- and object-level security tasks that mirror how enterprises govern shared data.',
       'A grader that checks everything through REST APIs, plugged into EDU Cloud Manager.',
     ],
-    outcome: 'Launching on the same automated grading platform as the existing certifications.',
+    outcome: 'Rubric, 5-industry BigQuery generator, and automated REST grader built on EDU Cloud Manager.',
     stack: ['Strategy Mosaic', 'BigQuery', 'Python', 'Streamlit', 'REST APIs', 'Data modeling'],
   },
   {
@@ -187,58 +325,86 @@ export const projects: Project[] = [
     title: 'AI Feedback Reports',
     summary: 'Turns every candidate’s grading log into a personal study plan.',
     visual: 'feedback',
+    badge: 'Real output inside',
     problem:
       'A score tells a candidate that they failed, not why. Writing individual feedback for hundreds of candidates wasn’t realistic for instructors.',
     built: [
       'Graders write every check in a strict PASS/FAIL format with points, so the logs are machine-readable.',
-      'GPT-4o turns each log into a report: what was missed, why it matters and what to study next.',
-      'Reports generated for hundreds of candidates without instructor time.',
+      'GPT-4o turns each log into a structured study report: what was missed, why it matters and what to practice next.',
+      'Reports generated automatically for hundreds of candidates without instructor time.',
     ],
     outcome: 'Pass rates on retakes doubled.',
     stack: ['OpenAI GPT-4o', 'Prompt engineering', 'Python'],
+    sampleReport: aiFeedbackSample,
   },
 ];
 
-export const moreWork = [
+export interface PublicWorkItem {
+  title: string;
+  detail: string;
+  href: string;
+  kind: 'Video' | 'Course' | 'GitHub';
+}
+
+export const moreWork: PublicWorkItem[] = [
+  {
+    title: 'Demo of Strategy Mosaic',
+    detail: 'Product walkthrough of Mosaic Studio’s semantic layer, natural-language metrics, and BI integrations.',
+    href: 'https://www.youtube.com/watch?v=HZwCoGOvpsU',
+    kind: 'Video',
+  },
+  {
+    title: 'Mosaic Studio: Complicated Relationship Handling',
+    detail: 'Technical tutorial walking through complex multi-table relationship modeling in Strategy Mosaic.',
+    href: 'https://www.youtube.com/watch?v=cBGFs7Eo-pg',
+    kind: 'Video',
+  },
   {
     title: 'Strategy AI for Business Users',
     detail: 'Free introductory course on Strategy’s AI features.',
     href: 'https://www.microstrategy.com/education/ai-for-business-users-getting-started',
-  },
-  {
-    title: 'Strategy video tutorials',
-    detail: 'Product tutorials across the Strategy platform.',
-    href: 'https://community.microstrategy.com/s/tutorials?language=en_US',
+    kind: 'Course',
   },
   {
     title: 'Idleology',
-    detail: 'A Discord bot that runs an idle RPG I designed. A side project in Python.',
+    detail: 'A Discord bot running an idle RPG I designed and built in Python.',
     href: 'https://github.com/davidgao93/Idleology',
+    kind: 'GitHub',
   },
 ];
 
-export const testimonials = [
+export interface Testimonial {
+  name: string;
+  role: string;
+  text: string;
+}
+
+export const testimonials: Testimonial[] = [
   {
     name: 'Lauren O’Connor',
+    role: 'VP of Product Marketing, Strategy',
     text: 'As a former member of the writing team, I can confirm our writers are often more comfortable behind the scenes, orchestrating the play while our instructors take center stage. So, imagine my delight when David Gao, our esteemed SDK writer, eagerly stepped up to lead hands-on exercises in our Departmental Analyst classes.',
   },
   {
     name: 'Joseph Timchenko',
-    text: 'Working with David has been an absolute game-changer for our institution - their innovative approach and dedication to creating engaging learning experiences have significantly enhanced our students MicroStrategy knowledge.',
+    role: 'Former Director of Education, Strategy',
+    text: 'Working with David has been an absolute game-changer for our institution — his innovative approach and dedication to creating engaging learning experiences have significantly enhanced our students’ MicroStrategy knowledge.',
   },
   {
     name: 'Hugh Owens',
+    role: 'Former CMO, Strategy',
     text: 'This is a result of your hard work, commitment to excellence, and your handling of increased responsibilities in your role.',
   },
   {
     name: 'Ziyao Zhang',
+    role: 'Senior Software Developer',
     text: 'Very patient and detail oriented when teaching others how to use and modify his programs.',
   },
 ];
 
 export const about = {
   paragraphs: [
-    'My career started in support and software testing, then four years of freelance Python automation. Since 2020 I’ve worked in technical education at Strategy, where I get to do both things I enjoy: explain hard things clearly, and build the software that lets that teaching scale.',
+    'My career started in support and software testing, then four years of freelance Python automation in healthcare. Since 2020 I’ve worked in technical education at Strategy, where I focus on the builder side: designing hands-on technical courses and engineering the cloud and Python systems that let them scale.',
     'I studied economics at the University of Waterloo and live in Fairfax, Virginia. I speak English, French and Mandarin. Away from the keyboard: golf, cooking and cooking shows, and YouTube DIY rabbit holes.',
   ],
 };

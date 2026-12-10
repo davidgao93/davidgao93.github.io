@@ -1,14 +1,14 @@
 # Yuan (David) Gao
 
-**Technical Curriculum Developer & Education Engineer | AWS, Kubernetes, Python, AI**
+**Education Engineer & Technical Curriculum Developer | AWS, Kubernetes, Python, AI**
 
 Fairfax, VA | davidgao93@gmail.com | (240) 630-0486
 
-[david-gao.com](https://david-gao.com) | [github.com/davidgao93](https://github.com/davidgao93) | [linkedin.com/in/david-gao1993](https://www.linkedin.com/in/david-gao1993/)
+[www.david-gao.com](https://www.david-gao.com) | [github.com/davidgao93](https://github.com/davidgao93) | [linkedin.com/in/david-gao1993](https://www.linkedin.com/in/david-gao1993/)
 
 ## Summary
 
-Curriculum developer who also writes the software behind the training. At Strategy (formerly MicroStrategy) I design hands-on courses and certifications on AWS, Kubernetes and the Strategy platform, and build the Python tooling that provisions labs, grades exams and generates AI feedback. US and Canadian citizen; open to remote or on-site in Northern Virginia.
+Education engineer and curriculum developer who builds hands-on technical training and the software systems that run it. At Strategy (formerly MicroStrategy), I design cloud and data certifications on AWS, Kubernetes, and the Strategy platform—and engineer the Python tooling that provisions labs, grades exams automatically, and coaches candidates with AI. US and Canadian citizen; open to remote roles or on-site in Northern Virginia.
 
 ## Experience
 
@@ -25,25 +25,26 @@ Curriculum developer who also writes the software behind the training. At Strate
 
 **Curriculum Developer**, Dec 2020 – Feb 2023
 
-- Wrote developer courses for the Strategy REST API, Embed SDK (JavaScript) and Python SDK (mstrio-py).
+- Authored developer courseware and hands-on exercises for the Strategy REST API, Embed SDK (JavaScript), and Python SDK (mstrio-py).
+- Built early REST API grading prototypes that laid the foundation for EDU Cloud Manager's automated certification platform.
 
 ### Freelance (Remote)
 
 **Software Developer**, Jul 2016 – Dec 2020
 
-- Built Python and AutoHotkey automation for clients, including SQL database cleanup, data sorting and reporting.
+- Engineered Python and AutoHotkey automation on a multi-year healthcare engagement, replacing manual data-entry workflows and automating SQL database cleanup, sorting, and reporting.
 
 ### NCR Canada (Waterloo, ON)
 
-**Software Tester**, Jun 2014 – Sep 2014
+**Software Tester (Co-op)**, Jun 2014 – Sep 2014
 
-- Led a test comparison of an in-house Java tool against a third-party product in HP Quality Center. The results justified keeping the in-house tool and saved CAD $20,000 in licensing.
+- Led a test comparison of an in-house Java tool against a third-party product in HP Quality Center, justifying keeping the in-house tool and saving CAD $20,000 in licensing.
 
 ### Rogers Communications (Brampton, ON)
 
-**Support Analyst**, Jun 2013 – Dec 2013
+**Support Analyst (Co-op)**, Jun 2013 – Dec 2013
 
-- Automated REST provisioning calls with SoapUI and moved manual Bash scripts to scheduled cron jobs. Promoted from help desk to the provisioning team.
+- Automated REST provisioning calls with SoapUI and migrated manual Bash scripts to scheduled cron jobs; promoted from help desk to the provisioning team.
 
 ## Skills
 

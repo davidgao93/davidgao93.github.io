@@ -1,12 +1,18 @@
 # David Gao (Yuan Gao)
 
-> Senior Curriculum Developer at Strategy (formerly MicroStrategy) in Tysons, VA. Builds hands-on technical training on AWS, Kubernetes and data platforms, plus the Python tooling that provisions labs, grades certifications automatically and generates AI feedback. Based in Fairfax, VA; open to remote roles or on-site in Northern Virginia. US and Canadian citizen.
+> Education Engineer & Senior Curriculum Developer at Strategy (formerly MicroStrategy) in Tysons, VA. Builds hands-on technical training on AWS, Kubernetes and data platforms, plus the Python tooling that provisions labs, grades certifications automatically and coaches candidates with AI. Prefers builder-focused roles in Education Engineering, Developer Enablement, Solutions Engineering, and Internal Tooling. Based in Fairfax, VA; open to remote roles or on-site in Northern Virginia. US and Canadian citizen.
 
 ## Resume
 
-- [Resume (Markdown)](https://www.david-gao.com/DG_Resume_2026.md): full resume, easiest to read as text
+- [Resume (Markdown)](https://www.david-gao.com/David_Gao_Resume.md): full resume, easiest to read as text
 - [Resume (JSON)](https://www.david-gao.com/resume.json): the same content as structured data
-- [Resume (PDF)](https://www.david-gao.com/DG_Resume_2026.pdf)
+- [Resume (PDF)](https://www.david-gao.com/David_Gao_Resume.pdf)
+- [Resume (DOCX)](https://www.david-gao.com/David_Gao_Resume.docx)
+
+## Featured Videos
+
+- [Demo of Strategy Mosaic](https://www.youtube.com/watch?v=HZwCoGOvpsU)
+- [Mosaic Studio: Complicated Relationship Handling](https://www.youtube.com/watch?v=cBGFs7Eo-pg)
 
 ## Profiles
 

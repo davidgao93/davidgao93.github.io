@@ -1,11 +1,11 @@
 {
-  "name": "react-resume-template",
-  "short_name": "react-resume-template",
+  "name": "David Gao — Education Engineer & Curriculum Developer",
+  "short_name": "David Gao",
   "icons": [
     {"src": "/icon-192.png", "type": "image/png", "sizes": "192x192"},
     {"src": "/icon-512.png", "type": "image/png", "sizes": "512x512"}
   ],
-  "theme_color": "#515455",
-  "background_color": "#515455",
+  "theme_color": "#050d18",
+  "background_color": "#050d18",
   "display": "standalone"
 }

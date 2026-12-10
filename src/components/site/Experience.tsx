@@ -14,7 +14,9 @@ const Experience: FC = memo(() => (
         </p>
         <a
           className="mt-6 inline-flex items-center gap-2 font-headline text-sm font-bold text-teal hover:text-teal-soft"
-          href="/DG_Resume_2026.pdf">
+          href="/David_Gao_Resume.pdf"
+          rel="noopener noreferrer"
+          target="_blank">
           Download the full resume <span aria-hidden>↓</span>
         </a>
       </div>

@@ -1,14 +1,14 @@
 {
   "basics": {
     "name": "Yuan (David) Gao",
-    "headline": "Technical Curriculum Developer & Education Engineer | AWS, Kubernetes, Python, AI",
+    "headline": "Education Engineer & Technical Curriculum Developer | AWS, Kubernetes, Python, AI",
     "location": "Fairfax, VA",
     "email": "davidgao93@gmail.com",
     "phone": "(240) 630-0486",
     "links": [
       {
-        "label": "david-gao.com",
-        "url": "https://david-gao.com"
+        "label": "www.david-gao.com",
+        "url": "https://www.david-gao.com"
       },
       {
         "label": "github.com/davidgao93",
@@ -19,7 +19,7 @@
         "url": "https://www.linkedin.com/in/david-gao1993/"
       }
     ],
-    "summary": "Curriculum developer who also writes the software behind the training. At Strategy (formerly MicroStrategy) I design hands-on courses and certifications on AWS, Kubernetes and the Strategy platform, and build the Python tooling that provisions labs, grades exams and generates AI feedback. US and Canadian citizen; open to remote or on-site in Northern Virginia."
+    "summary": "Education engineer and curriculum developer who builds hands-on technical training and the software systems that run it. At Strategy (formerly MicroStrategy), I design cloud and data certifications on AWS, Kubernetes, and the Strategy platform—and engineer the Python tooling that provisions labs, grades exams automatically, and coaches candidates with AI. US and Canadian citizen; open to remote roles or on-site in Northern Virginia."
   },
   "skills": [
     {
@@ -62,7 +62,8 @@
           "start": "Dec 2020",
           "end": "Feb 2023",
           "bullets": [
-            "Wrote developer courses for the Strategy REST API, Embed SDK (JavaScript) and Python SDK (mstrio-py)."
+            "Authored developer courseware and hands-on exercises for the Strategy REST API, Embed SDK (JavaScript), and Python SDK (mstrio-py).",
+            "Built early REST API grading prototypes that laid the foundation for EDU Cloud Manager's automated certification platform."
           ]
         }
       ]
@@ -76,7 +77,7 @@
           "start": "Jul 2016",
           "end": "Dec 2020",
           "bullets": [
-            "Built Python and AutoHotkey automation for clients, including SQL database cleanup, data sorting and reporting."
+            "Engineered Python and AutoHotkey automation on a multi-year healthcare engagement, replacing manual data-entry workflows and automating SQL database cleanup, sorting, and reporting."
           ]
         }
       ]
@@ -86,11 +87,11 @@
       "location": "Waterloo, ON",
       "roles": [
         {
-          "title": "Software Tester",
+          "title": "Software Tester (Co-op)",
           "start": "Jun 2014",
           "end": "Sep 2014",
           "bullets": [
-            "Led a test comparison of an in-house Java tool against a third-party product in HP Quality Center. The results justified keeping the in-house tool and saved CAD $20,000 in licensing."
+            "Led a test comparison of an in-house Java tool against a third-party product in HP Quality Center, justifying keeping the in-house tool and saving CAD $20,000 in licensing."
           ]
         }
       ]
@@ -100,11 +101,11 @@
       "location": "Brampton, ON",
       "roles": [
         {
-          "title": "Support Analyst",
+          "title": "Support Analyst (Co-op)",
           "start": "Jun 2013",
           "end": "Dec 2013",
           "bullets": [
-            "Automated REST provisioning calls with SoapUI and moved manual Bash scripts to scheduled cron jobs. Promoted from help desk to the provisioning team."
+            "Automated REST provisioning calls with SoapUI and migrated manual Bash scripts to scheduled cron jobs; promoted from help desk to the provisioning team."
           ]
         }
       ]
