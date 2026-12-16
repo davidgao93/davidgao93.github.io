@@ -19,7 +19,7 @@
         "url": "https://www.linkedin.com/in/david-gao1993/"
       }
     ],
-    "summary": "Education engineer and curriculum developer who builds hands-on technical training and the software systems that run it. At Strategy (formerly MicroStrategy), I design cloud and data certifications on AWS, Kubernetes, and the Strategy platform—and engineer the Python tooling that provisions labs, grades exams automatically, and coaches candidates with AI. US and Canadian citizen; open to remote roles or on-site in Northern Virginia."
+    "summary": "Education engineer and curriculum developer who builds hands-on technical training and the software systems that run it. At Strategy (formerly MicroStrategy), I design cloud and data certifications on AWS, Kubernetes, and the Strategy platform, and engineer the Python tooling that provisions labs, grades exams automatically, and coaches candidates with AI. US and Canadian citizen; open to remote roles or on-site in Northern Virginia."
   },
   "skills": [
     {
@@ -32,7 +32,7 @@
     },
     {
       "group": "AI",
-      "items": "OpenAI GPT-4o, LLM feedback pipelines, prompt engineering, AI-assisted development (Claude Code)"
+      "items": "OpenAI models, LLM feedback pipelines, prompt engineering, AI-assisted development (Claude Code)"
     },
     {
       "group": "Learning, Media & Languages",
@@ -49,11 +49,11 @@
           "start": "Feb 2023",
           "end": "Present",
           "bullets": [
-            "Built EDU Cloud Manager, the education team's internal Python platform for provisioning lab environments and grading thousands of certification exams a year across 7 certification programs. Automated grading matches manual review 99% of the time and has saved 1,000+ instructor hours.",
+            "Built EDU Cloud Manager, the education team's internal Python platform for provisioning lab environments and grading thousands of certification exams a year across 7 certification programs. Automated grading replaced repetitive manual review and has saved 1,000+ instructor hours.",
             "Automated AWS account setup, access control, budget monitoring and teardown for the partner certification program, replacing a manual, script-by-script process.",
             "Designed and built a 10-module hands-on course that teaches partners to deploy and operate Strategy on AWS and Kubernetes (EKS), with a certification exam that tests real troubleshooting in live environments.",
             "Leading design of a new semantic-layer certification for Strategy Mosaic, covering the rubric, multi-industry practice datasets and fully automated grading.",
-            "Built an AI feedback pipeline (GPT-4o) that gives each candidate personalized study guidance, doubling pass rates on retakes.",
+            "Built an LLM feedback pipeline that gives each candidate personalized study guidance, doubling pass rates on retakes.",
             "Created 20+ internal AI training modules (LLMs, prompt engineering, Mosaic) and 30+ training and keynote videos."
           ]
         },

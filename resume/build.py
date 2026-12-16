@@ -13,6 +13,7 @@ import json
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from docx import Document
@@ -113,12 +114,16 @@ def build_pdf(html_path: Path) -> Path:
         raise SystemExit("No Edge or Chrome found for PDF rendering")
     pdf = OUT / f"{NAME}.pdf"
     # A throwaway profile keeps headless Edge from attaching to an open browser and hanging.
-    with tempfile.TemporaryDirectory() as profile:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         subprocess.run(
             [browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--no-first-run",
              f"--user-data-dir={profile}", f"--print-to-pdf={pdf}", html_path.as_uri()],
             check=True, capture_output=True, timeout=90,
         )
+        # The Edge launcher can return before the PDF is fully written.
+        deadline = time.monotonic() + 30
+        while not (pdf.exists() and b"%%EOF" in pdf.read_bytes()[-32:]) and time.monotonic() < deadline:
+            time.sleep(0.2)
     return pdf
 
 
