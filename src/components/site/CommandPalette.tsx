@@ -200,7 +200,7 @@ const CommandPalette: FC = memo(() => {
               className="h-13 w-full border-0 bg-transparent py-3.5 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-0"
               onChange={onQueryChange}
               onKeyDown={onInputKey}
-              placeholder="Search skills (AWS, Flask, GPT-4o…), case studies, repos, resume…"
+              placeholder="Search skills (AWS, Flask, LLM…), case studies, repos, resume…"
               ref={inputRef}
               role="combobox"
               value={query}

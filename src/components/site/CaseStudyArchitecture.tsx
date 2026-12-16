@@ -67,7 +67,7 @@ const PlatformArchitecture: FC = memo(() => (
           <li>2. Reschedule poll until Ready</li>
           <li>3. Dispatch pluggable Grader (7 certs)</li>
           <li>4. Emit PASS/FAIL (+pts) log</li>
-          <li>5. Generate GPT-4o study report</li>
+          <li>5. Generate AI study report</li>
         </ol>
       </div>
 

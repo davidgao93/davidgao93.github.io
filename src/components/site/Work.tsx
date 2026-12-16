@@ -105,7 +105,7 @@ const FeedbackSampleViewer: FC<{sample: FeedbackReportSample}> = memo(({sample})
       {tab === 'email' ? (
         <div className="mt-4 max-h-96 space-y-5 overflow-y-auto pr-2 text-sm leading-relaxed text-ink-2">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-white px-3.5 py-2 font-mono text-xs text-ink-muted">
-            <span>Automated GPT-4o coaching report (anonymized)</span>
+            <span>Automated AI coaching report (anonymized)</span>
             <span className="rounded bg-navy-soft px-2 py-0.5 font-semibold text-navy">Score: {sample.score}</span>
           </div>
 
@@ -158,7 +158,7 @@ const FeedbackSampleViewer: FC<{sample: FeedbackReportSample}> = memo(({sample})
       ) : (
         <div className="mt-4 space-y-1.5 overflow-x-auto rounded-lg bg-[#0f172a] p-4 font-mono text-xs leading-6">
           <p className="mb-2 text-[10px] uppercase tracking-widest text-[#94a3b8]">
-            Structured check summary passed to GPT-4o
+            Structured check summary passed to the LLM
           </p>
           {sample.inputLog.map(line => (
             <div

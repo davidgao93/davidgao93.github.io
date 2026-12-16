@@ -18,7 +18,7 @@ python resume/build.py  # Regenerate PDF, DOCX, MD, and JSON resume outputs into
 ## Architecture
 
 - **Single source of truth for resume data:** `resume/resume.json` drives both the downloadable resumes (via `resume/build.py`) and the website's Experience, Skills, Education, Certifications, and Contact details (imported by `src/data/site.ts`).
-- **Website-only content:** `src/data/site.ts` holds hero copy, target roles, case studies (including the real GPT-4o feedback sample), impact stats, featured YouTube videos/public work, and testimonials.
+- **Website-only content:** `src/data/site.ts` holds hero copy, target roles, case studies (including the real AI feedback sample), impact stats, featured YouTube videos/public work, and testimonials.
 - **Components:**
   - `src/components/Layout/Page.tsx` — Head metadata, Open Graph/Twitter card tags, canonical URL, and `schema.org` Person JSON-LD.
   - `src/components/site/` — Section components (`Nav`, `Hero`, `EngineDiagram`, `Work`, `CaseStudyArchitecture`, `Impact`, `Experience`, `Skills`, `About`, `Contact`, `Footer`, `CommandPalette`).

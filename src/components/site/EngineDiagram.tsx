@@ -49,7 +49,7 @@ const stageSpecs = [
     summary: 'Async state machine boots each env, inspects work via REST APIs, and writes PASS/FAIL logs.',
   },
   {
-    stack: 'OpenAI GPT-4o · Structured Rubric Logs · Automated Study Guides',
+    stack: 'OpenAI · LLM Feedback · Structured Rubric Logs · Automated Study Guides',
     summary: 'Converts raw PASS/FAIL point logs into prioritized remediation plans that doubled retake passes.',
   },
 ] as const;

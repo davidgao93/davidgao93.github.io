@@ -80,7 +80,7 @@ export const hero = {
   titleLead: 'I build the training,',
   titleAccent: 'and the systems that run it.',
   intro:
-    'Hands-on courses and certifications on AWS, Kubernetes, and the Strategy platform—plus the Python tooling that provisions labs, grades exams automatically, and coaches every candidate with AI.',
+    'Hands-on courses and certifications on AWS, Kubernetes, and the Strategy platform, plus the Python tooling that provisions labs, grades exams automatically, and coaches every candidate with AI.',
   status: 'Open to remote or Northern Virginia roles · US & Canadian citizen',
 };
 
@@ -89,7 +89,7 @@ export const engineStages = [
   {id: 'provision', label: 'Provision', detail: 'Lab environments on AWS'},
   {id: 'teach', label: 'Teach', detail: 'Hands-on courses'},
   {id: 'grade', label: 'Grade', detail: 'Automated over REST'},
-  {id: 'coach', label: 'Coach', detail: 'GPT-4o feedback'},
+  {id: 'coach', label: 'Coach', detail: 'AI feedback'},
 ] as const;
 
 /** Illustrative lines in the same PASS/FAIL format the real graders write. */
@@ -110,7 +110,7 @@ export interface Stat {
 
 export const stats: Stat[] = [
   {display: '1,000+', label: 'Instructor hours saved', detail: 'by grading certifications automatically'},
-  {display: '99%', label: 'Manual grading agreement', detail: 'across 7 certification programs'},
+  {display: '7', label: 'Certification programs', detail: 'graded automatically'},
   {display: '2×', label: 'Retake pass rate', detail: 'after AI-written study reports'},
   {display: '~50', label: 'Hands-on labs', detail: 'in the AWS and Kubernetes course'},
   {display: '20+', label: 'AI training modules', detail: 'on LLMs, prompting, and Mosaic'},
@@ -261,7 +261,7 @@ export const projects: Project[] = [
     id: 'edu-cloud-manager',
     kicker: 'Internal platform',
     metric: '1,000+ hrs',
-    metricLabel: 'instructor time saved · 99% accuracy',
+    metricLabel: 'instructor time saved · 7 programs',
     title: 'EDU Cloud Manager',
     summary:
       'The education team’s control panel for certification: it starts lab environments, grades exams over REST, and tracks every result.',
@@ -275,7 +275,7 @@ export const projects: Project[] = [
       'An audit log, leaderboard and student lookup so instructors can answer questions without digging through logs.',
     ],
     outcome:
-      'Thousands of exams graded a year across 7 certification programs, matching manual grading 99% of the time and saving 1,000+ instructor hours.',
+      'Thousands of exams graded a year across 7 certification programs, replacing repetitive manual review and saving 1,000+ instructor hours.',
     stack: ['Python', 'Flask', 'SQLAlchemy', 'APScheduler', 'PostgreSQL', 'boto3', 'AWS Lambda', 'REST APIs'],
     repo: {
       label: 'rubric-grader-coach (clean-room reference implementation)',
@@ -340,11 +340,11 @@ export const projects: Project[] = [
       'A score tells a candidate that they failed, not why. Writing individual feedback for hundreds of candidates wasn’t realistic for instructors.',
     built: [
       'Graders write every check in a strict PASS/FAIL format with points, so the logs are machine-readable.',
-      'GPT-4o turns each log into a structured study report: what was missed, why it matters and what to practice next.',
+      'An LLM turns each log into a structured study report: what was missed, why it matters and what to practice next.',
       'Reports generated automatically for hundreds of candidates without instructor time.',
     ],
     outcome: 'Pass rates on retakes doubled.',
-    stack: ['OpenAI GPT-4o', 'Prompt engineering', 'Python'],
+    stack: ['OpenAI', 'Prompt engineering', 'Python'],
     repo: {
       label: 'rubric-grader-coach (clean-room reference implementation)',
       href: 'https://github.com/davidgao93/rubric-grader-coach',
